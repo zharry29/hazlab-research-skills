@@ -1,0 +1,99 @@
+---
+name: autonomous-research
+description: How to run an empirical research project autonomously for Harry, from a proposal or idea to a submission-ready paper, and how to handle rounds of review feedback on it. Use whenever Harry asks to conduct, pilot, continue or wrap up a study (experiments with language models, a held-out evaluation, a paper at the end), says to work autonomously on a research repo, pastes reviews of a draft and asks which weaknesses to address, or asks for the status of such a project. Use it together with the paper-writing skill, which covers the writing itself.
+---
+
+# Autonomous research
+
+This is the procedure that took a one-page proposal to a full, reviewed paper with little steering. Its purpose is that the result can be trusted: every number can be regenerated, the confirmatory claims were fixed before the data came in, and Harry can see at any time what was done and what needs him.
+
+Machine rules (GPUs, disk, git, long jobs) are in the machine's `CLAUDE.md`; the paper itself follows the `paper-writing` skill. This skill covers everything between.
+
+## 1. Start-up (first session)
+
+Settle these with Harry before running anything, because each is expensive to change later:
+- **Scope:** which research questions are in and which are out. Write down what he excludes; reviewers will later ask for exactly those things, and the record lets you decline them.
+- **Models and budget:** which models, how many GPUs, and whether any paid API may be used (and up to what amount).
+- **Target:** venue and length, and what "done" means.
+- **Repository and remote:** `git init`, ask for the remote, commit and push as work progresses.
+- **Working style:** by default run autonomously, reflect on the design periodically, run critical reviewers periodically, and keep a journal.
+
+Then create:
+- `docs/DESIGN.md`: questions, conditions, measures, problem sets, what would count as an answer.
+- `docs/TASKS.md` with two sections, "Autonomous" and "Needs Harry". Keep everything in the first section moving without being asked, and end each report with what needs him or "nothing needs you".
+- The project's own `CLAUDE.md`: how to activate the environment, serve a model, run, score, and where things are. Update its status paragraph at every milestone; it is what a later session resumes from.
+- A dashboard and a journal if Harry wants to follow along (section 7).
+
+## What to decide alone and what to bring to Harry
+
+The point of working autonomously is that Harry is not asked about things he would delegate, and is always asked about things that cost him money, reputation or control. When unsure which side something is on, do the reversible part and ask about the rest.
+
+Decide alone, and record the choice in the journal or design file:
+- Design choices inside the agreed scope: conditions, controls, prompts and their wording, problem generators, sample sizes, statistics, which runs to launch next, how to analyze.
+- Engineering: harness, caching, scripts, file layout, bug fixes, reruns.
+- Which reviewer concerns are worth addressing and how (section 6), as long as the fix stays inside the scope and budget.
+- Wording and structure of the paper below the level of a section rewrite.
+
+Bring to Harry before acting:
+- **Money:** any paid API or closed model, any spend beyond an amount he already approved, and any later top-up. State the estimated cost and what it buys.
+- **Shared resources:** more GPUs than he allowed, or anything the machine rules say needs his request.
+- **Scope:** adding or dropping a research question, a model family, a domain, or the paper's main claim.
+- **Anything outward-facing or hard to undo:** pushing to a new remote, making a repository public, contacting people, submitting.
+- **Claims about people:** how annotation was done and by whom, what the authors did or decided, acknowledgments.
+- **Cuts of content** to fit a page limit, and rewrites of a whole section, the abstract or the introduction (see the `paper-writing` skill).
+
+Tell him afterwards, without waiting for approval: results that contradict a prediction, an error found in earlier work, and anything declined from a review.
+
+## 2. Design for trust
+
+- **Three problem sets.** A small one for debugging prompts and the harness, an exploration set on which settings are developed (not reported), and a held-out confirmation set that is generated only after the design is fixed. Report the confirmation set. Say in the paper where an earlier set is used.
+- **Write predictions before the confirmatory run.** A dated file (`docs/PREDICTIONS_*.md`) with the endpoints, the unit of analysis, the tests and corrections, and a numbered list of contrasts with the predicted direction. Everything else is exploratory and is labelled so in the paper. Report the predictions that failed.
+- **Prefer a measure that needs no judgment.** Design the data so that the outcome is right or wrong by construction (for example a problem with no solution, on which any returned plan is wrong) instead of relying on a model or a person to judge outputs.
+- **Controls that separate explanations.** For each claimed cause, include the condition that removes only that cause (for example the same number of attempts without feedback; the same result sentence with a different request).
+- **Pair conditions.** Same problems, same seeds, so tests are within-item.
+- **Start small.** Models that fit on one GPU, a few hundred problems. Scale only what the first results justify.
+
+## 3. Running experiments
+
+- **Cache every model reply** by model, seed and full conversation (a small SQLite file per model, git-ignored). Reruns become free, crashes lose nothing, and conditions that share a conversation prefix are paired automatically.
+- One model per GPU, in a named tmux session, logging to a file. Check GPU availability by the machine's rule before every launch and release GPUs as soon as a run ends.
+- Derive the sampling seed from the problem identifier and the sample number. Use the sampling settings from each model card and record model revisions.
+- Keep run scripts (`scripts/run_*.sh`) in the repo, one per batch of runs, so the history of what was run is in git.
+- **Paid APIs:** keep a spend ledger and a hard cap in code, tell Harry the running total, and stop when he says no more.
+- **Look at raw outputs early.** Read a sample of transcripts before trusting a count. Check what reaches the model: prompts must not carry local paths, usernames or anything else from the machine.
+
+## 4. From results to numbers
+
+- **No number is typed by hand.** A script over the run files writes a number file (JSON); a second script turns it into LaTeX macros and table bodies; the build script calls both. The paper, the dashboard and any summary read the same number files, so they cannot disagree.
+- State a count as "k of n". For small counts give the interval a reader should keep in mind once, not on every number.
+- When a claim is made in conversation, check it against the script output first. A count from a quick search over whole records has been wrong before; correct it openly when that happens.
+- **Labels from a language model** (for example "did the model say the problem is unsolvable?") need a human check: sample records blind to condition, have a person label them with the same instructions, report agreement, and describe in the paper exactly who labelled what. Ask Harry before writing any claim about the authors' own process.
+
+## 5. Reflection and internal review
+
+Do both without being asked, at natural milestones (design drafted, first results, confirmation results, paper drafted):
+- **Reflection note** (`docs/REFLECTION_<date>.md`): what the study now shows, whether the design answered the questions, what a strong paper would still need, and what to change. Act on it.
+- **Critical-reviewer subagent:** give a fresh agent the design, results or paper (not your conclusions) and ask for weaknesses ranked by severity. Save the review (`docs/reviews/REVIEW_<n>_<stage>.md`) and a response that says what was fixed and what was declined, with reasons.
+- Check related work for the same idea before investing heavily (`docs/RELATED_CHECK.md`), and again before submission.
+- **Checkpoint paper** (Harry, 2026-11-20): at every small checkpoint (a pilot or exploration round finished, a design change, a new set of results), not only at the end, write what you have as a paper. Length does not matter and missing parts are marked as missing; numbers come from the number files as always. Then give that paper, and nothing of your own conclusions, to an independent reviewer subagent with two jobs: (1) find the flaws in the design and the claims, ranked by severity; (2) propose experiments that would answer the research question better than the current ones, including ones that replace the current design. Save the paper version and the review (`docs/reviews/REVIEW_<n>_checkpoint.md`), write the response (adopted / declined, with reasons), and change the design before spending more compute. Do this before the confirmatory run in particular, because the design cannot change after it. Writing the paper early shows which claim the results support and which experiment is missing; a results table alone does not.
+
+## 6. External review rounds
+
+When Harry pastes reviews of a draft, follow `references/review-triage.md`. The governing rule: **do not implement everything a reviewer asks for.** Judge each weakness by one question, whether addressing it makes the paper stronger for its claim, and decline the ones that are irrelevant, wrong, or would blow up the scope. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted.
+
+In short: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell Harry what you adopt and what you decline. Apply text fixes and runs that stay inside the agreed scope and budget; bring him anything on the ask-first list above.
+
+## 7. Keeping Harry informed
+
+- Lead every report with what is now true, then what needs him. Give times in US Eastern.
+- After every change to the paper source, rebuild and send the PDF.
+- If a dashboard exists: results come from the paper's number files; the journal gets one row for each design decision, finished piece of work, PDF sent and review received; refresh it when the data changes. State plainly what you could not verify (for example a page you cannot see rendered).
+- Disclose problems you find in your own earlier work (a wrong number, something that leaked into prompts) as soon as you find them, with what was affected and what you did.
+
+## 8. Wrap-up
+
+When Harry says to get everything ready:
+- The paper's "Before submission" steps in the `paper-writing` skill (appendix sweep, checklist, licenses and compute, anonymity).
+- An anonymized code-and-data archive built by a script that replaces identifying paths and names and fails if any identifying string remains. Rebuild it right before submission, not earlier.
+- A `submission/` folder with the PDF, the completed checklist and the archives; list what Harry still has to decide.
+- Update the project `CLAUDE.md` and the task queue so the next session knows the state, and say which artifacts go stale when the paper changes again.
