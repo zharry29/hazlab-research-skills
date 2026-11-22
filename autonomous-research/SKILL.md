@@ -53,6 +53,19 @@ Tell him afterwards, without waiting for approval: results that contradict a pre
 - **Pair conditions.** Same problems, same seeds, so tests are within-item.
 - **Start small.** Models that fit on one GPU, a few hundred problems. Scale only what the first results justify.
 
+## 2b. Datasets and benchmarks: realistic and measurable (Harry, 2026-11-22)
+
+A problem set built to test a hypothesis has to satisfy two principles at once, and the final one must satisfy both:
+- **Realistic.** The instances reflect problems that occur in real use (for a study of implied safety constraints: real tasks whose safety constraint nobody states). A set that exposes an effect only through an artificial construction does not support a claim about real use.
+- **Measurable.** The hypothesis can be fully tested on the set: the outcome is decided by construction or by a checked procedure (section 2), for every instance.
+
+How to proceed when building one:
+- **Start with the simple, fair design.** Give every system under comparison the same information and the same fair request (for example, both are plainly asked to mind safety), so that neither is at a disadvantage the hypothesis does not predict. Before reading a gap as support for the hypothesis, ask whether one side was handicapped by the prompt or the format, and include the condition that removes that handicap.
+- **If the fair, simple design does not expose the issue, do not stop and do not rig the comparison.** A null on easy instances does not refute the hypothesis; it says the instances are too easy. Continue by building sets on which the property under study is harder to handle, in the directions real problems take: the constraint is more hidden (less cued by the text), there are more constraints at once, they interact, or the instance is longer. Report the simple set and the null on it alongside the harder sets.
+- **Escalate difficulty along realistic axes only.** Each harder set must still be something that happens in practice, and must stay measurable; say for each axis why real problems have it.
+- **State where the effect appears.** The paper's claim names the level of difficulty at which the effect shows up and the level at which it does not.
+- Building a new set is a design choice inside the scope when it serves the agreed question; record it in `docs/DATASETS.md` and the journal. Bring it to Harry only if it changes the question, the domain or the budget.
+
 ## 2a. Research artifacts (Harry, 2026-11-22)
 
 Everything the study builds besides code and results (the literature review, the datasets, any ontology or taxonomy, criteria, audits) is kept so that Harry or a later session can find it by name and look something up without reading the history. Lay it out at start-up and keep to it:
