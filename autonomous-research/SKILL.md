@@ -16,13 +16,13 @@ Settle these with Harry before running anything, because each is expensive to ch
 - **Models and budget:** which models, how many GPUs, and whether any paid API may be used (and up to what amount).
 - **Target:** venue and length, and what "done" means.
 - **Repository and remote:** `git init`, ask for the remote, commit and push as work progresses.
-- **Working style:** by default run autonomously, reflect on the design periodically, run critical reviewers periodically, and keep a journal.
+- **Working style:** by default run autonomously, reflect on the design periodically, run critical reviewers periodically, and keep the dashboard and journal (section 7).
 
 Then create:
 - `docs/DESIGN.md`: questions, conditions, measures, problem sets, what would count as an answer.
 - `docs/TASKS.md` with two sections, "Autonomous" and "Needs Harry". Keep everything in the first section moving without being asked, and end each report with what needs him or "nothing needs you".
 - The project's own `CLAUDE.md`: how to activate the environment, serve a model, run, score, and where things are. Update its status paragraph at every milestone; it is what a later session resumes from.
-- A dashboard and a journal if Harry wants to follow along (section 7).
+- The project dashboard, with its roadmap and journal (section 7), and the folder layout for research artifacts (section 2a). Give Harry the dashboard link in the first report.
 
 ## What to decide alone and what to bring to Harry
 
@@ -52,6 +52,16 @@ Tell him afterwards, without waiting for approval: results that contradict a pre
 - **Controls that separate explanations.** For each claimed cause, include the condition that removes only that cause (for example the same number of attempts without feedback; the same result sentence with a different request).
 - **Pair conditions.** Same problems, same seeds, so tests are within-item.
 - **Start small.** Models that fit on one GPU, a few hundred problems. Scale only what the first results justify.
+
+## 2a. Research artifacts (Harry, 2026-11-22)
+
+Everything the study builds besides code and results (the literature review, the datasets, any ontology or taxonomy, criteria, audits) is kept so that Harry or a later session can find it by name and look something up without reading the history. Lay it out at start-up and keep to it:
+- **One file per artifact, in a fixed place.** For example `docs/LITERATURE.md`, `docs/DATASETS.md`, `docs/ONTOLOGY.md`, `docs/CRITERIA.md`; dated notes (reflections, reviews, analyses) go in their own folders, never in these.
+- **`docs/README.md` is the index:** one line per artifact saying what it is, where it is and when it last changed. Update it whenever an artifact is added, renamed or retired.
+- **Literature review:** one entry per paper with the citation, what it does, how it relates to this project (closest overlap, difference) and how well it was checked (read in full, abstract only, cited second-hand). Keep the BibTeX key next to it.
+- **Datasets:** one entry per problem set: its role (debugging, exploration, confirmation), generator and seed, size, where the files are, the schema of an instance, and one worked example. Data files live under `data/<set>/` with a short README.
+- **Ontology or taxonomy:** each term once, with its definition, an example, and the label used in code and in the paper, so the three cannot drift apart.
+- An artifact that is superseded is marked so at its top with a pointer to the replacement, not deleted. The dashboard shows the main ones (literature table, dataset summary and examples).
 
 ## 3. Running experiments
 
@@ -87,7 +97,12 @@ In short: save each review verbatim, verify its factual claims, sort every weakn
 
 - Lead every report with what is now true, then what needs him. Give times in US Eastern.
 - After every change to the paper source, rebuild and send the PDF.
-- If a dashboard exists: results come from the paper's number files; the journal gets one row for each design decision, finished piece of work, PDF sent and review received; refresh it when the data changes. State plainly what you could not verify (for example a page you cannot see rendered).
+- **Keep a project dashboard (Harry, 2026-11-22).** Every project has one, created at start-up as a private claude.ai Dashboard artifact; its link goes in the project `CLAUDE.md`. Its purpose is that Harry can open it at any time and be reminded of the plan, see where the project stands, and look up why something was decided. Example: the prose-solver dial dashboard (https://claude.ai/artifact/86HUpEonX9gUhN64E56HFB), whose data lives in that repo's `dashboard/data/`. It has at least:
+  - **Roadmap:** the plan as a hierarchy of goals and tasks, each with a status (done, in progress, next, blocked on Harry) and a one-line note pointing to the file or result.
+  - **Journal:** one row per key decision, per intervention by Harry (anything he decided, corrected, approved or declined, attributed to him), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, what was decided and why, and where it shows (files, commits, tags). Newest first. This is the record to consult before reopening a past decision.
+  - **Status:** running jobs and GPUs while experiments run, the latest paper build, and the headline results from the number files.
+  - **Research artifacts:** the literature table and the dataset summary with examples (section 2a).
+- **Keep it current.** The dashboard's data files are kept in the repo (`dashboard/data/*.json`) and are the source; the artifact is refreshed from them. Every change in the project's status (a task finished or started, a decision, an intervention by Harry, a run launched or finished, a paper build, a review) updates the roadmap or journal in the same step, not in a batch later. Results come from the paper's number files. State plainly what you could not verify (for example a page you cannot see rendered).
 - Disclose problems you find in your own earlier work (a wrong number, something that leaked into prompts) as soon as you find them, with what was affected and what you did.
 
 ## 8. Wrap-up
