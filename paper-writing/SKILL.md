@@ -5,33 +5,30 @@ description: How to write a research paper that gets its findings across, for Ha
 
 # Paper writing
 
-**Part 1** is a short set of principles for students: read it before writing a first draft. **Part 2** holds the detailed rules that agents apply when they write or revise, section by section. What makes the research itself worth publishing is in the `research` skill.
+**Part 1** is a short set of principles for students: read it before writing. **Part 2** holds the detailed rules that agents apply when they write or revise, section by section. What makes the research itself worth publishing is in the `research` skill.
 
 # Part 1. Principles (for students and agents)
 
-**1. Know your research questions and findings before you write, and write early.** A paper reports the answers to one or more research questions (RQs), with the evidence for each (`research` skill, 1.1 and 1.2). If you cannot state each RQ and its answer in one sentence, the paper is not ready to be written, but the draft will show you that: start the paper with the first results and let it grow with the study.
+**1. Write the paper from the start, and let it grow.** A paper can be written right after ideation and the literature review: write down the gap, the research questions (RQs) and a rough setup, and mark everything else as missing. It then grows with the study, as results come in, and shows at each point which claim the results support and which experiment is missing. Having an agent draft and maintain this running paper is acceptable and recommended (the `research` skill does this in every mode); a student who wants to practice writing can write it themselves. Either way, you must be able to stand by every sentence in it.
 
-**2. Name the gap, clearly and concretely.** The reader must know what earlier work did and exactly what it left open that this paper answers. Say it in their core terms, not through an abstraction they have to decode, and make it concrete with an example. Raise the stakes: say why the gap matters and who is harmed if it stays open. A vague gap is the most common reason an introduction fails.
+**2. The abstract and introduction name the gap and convince on their own.**
+- **Name the gap clearly and concretely:** what earlier work did, and exactly what it left open that this paper answers. Say it in the paper's core terms, make it concrete with an example, and raise the stakes: why it matters, and who is harmed if it stays open. A vague gap is the most common reason an introduction fails.
+- **The abstract has five parts, one or two sentences each:** (1) why the problem matters, (2) the gap, (3) how we fill it, (4) the outcome, from the results, (5) the outlook, from the analysis. This is also your pitch in conversation. The most common mistake is missing the last two.
+- **The introduction expands the abstract,** one job per paragraph (the stakes, the gap, what we study, the findings), and a reader who reads only the introduction should be convinced by the conclusions. Figure 1, on the first page, shows the core design with a real example.
 
-**3. The abstract has five parts, one or two sentences each:** (1) why the problem matters, (2) the gap, (3) how we fill it, (4) the outcome, from the results, (5) the outlook, from the analysis. This is also your pitch in conversation. The most common mistake is missing the last two.
+**3. Organize the results by research question, and each RQ by findings.** Results and discussion go in one section, with one part per RQ. Each finding paragraph opens with a sentence that states the finding and closes with a sentence that says what it means and whether the behavior is desirable; never leave the reader asking "is that a problem?" Back every finding with numbers (how many) and examples (what it looks like). Lead with two or three strong findings and end on one take-home message, kept the same in the abstract, the introduction, the summary of the results and the conclusion. Anything that does not help answer an RQ does not belong in the paper.
 
-**4. The introduction expands the abstract, and should convince on its own.** A reader who reads only the introduction should be convinced by your conclusions. Each paragraph has one job: the stakes, the gap, what we study, the findings. Figure 1, on the first page, shows the core design with a real example.
+**4. Claim exactly what the evidence supports.** Scope every general statement to what was tested. Every number comes from a script over the current results, never typed by hand. Frame a negative result as a property of the system studied ("the models are unable to..."), not of your attempts ("nothing we tried...").
 
-**5. Organize the results by research question, and each RQ by findings.** Results and discussion go in one section, with one part per RQ. Each finding paragraph opens with a sentence that states the finding and closes with a sentence that says what it means and whether the behavior is desirable. Back every finding with numbers (how many) and examples (what it looks like). Anything that does not help answer an RQ does not belong in the paper.
+**5. Related work is organized by area.** Choose a few areas to survey. In each, give what a reader needs to understand the contribution, and how the closest work differs from yours. A long paper has at least 30 citations there; take every BibTeX entry from the ACL Anthology or the venue, never from memory.
 
-**6. A few strong findings, and one take-home message.** Report two or three findings in the abstract and introduction; the minor ones stay in the body. End on one take-home message, and keep it the same in the abstract, the introduction, the summary of the results and the conclusion. Every finding carries the paper's stance: never leave the reader asking "is that a problem?"
+**6. Figures carry the message.** Readers look at figures first. Draw them from real instances and results, aim for about one per page, make the text legible at print size, and discuss every figure in the text.
 
-**7. One term per concept, defined before it is used.** Pick one word for each thing and use it everywhere, in figures and tables too. Define every term the paper coins, and check that a word means to experts in the field what you mean by it.
+**7. Write for two skeptical reviewers.** Before anyone else reads it, read the whole paper, not only the abstract and introduction, as each of two reviewers:
+- **The doubter**, like a lawyer, questions every claim. Convince them with strong evidence and tight logic: the right controls, enough conditions, numbers for every claim, no step left implicit.
+- **The cynic** is bored by everything and asks "so what?" Convince them with intellectual curiosity (a result they would not have predicted) or with harm (if X is not done, Y is harmed).
 
-**8. Every sentence is plain on first reading.** Say a thing once, directly, without colloquial phrasing. State the positive claim instead of "X is Y, not Z". Give amounts from the counts ("in 41 of 50", "about half") instead of vague comparisons.
-
-**9. Claim exactly what the evidence supports.** Scope every general statement to what was tested. Every number comes from a script over the current results, never typed by hand. Frame a negative result as a property of the system studied ("the models are unable to..."), not of your attempts ("nothing we tried...").
-
-**10. Related work is organized by area.** Choose a few areas to survey. In each, give what a reader needs to understand the contribution, and how the closest work differs from yours. A long paper has at least 30 citations there; take every BibTeX entry from the ACL Anthology or the venue, never from memory.
-
-**11. Figures carry the message.** Readers look at figures first. Draw them from real instances and results, aim for about one per page, make the text legible at print size, and discuss every figure in the text.
-
-**12. Read it as a critical reviewer before anyone else does.** Read the abstract and introduction as a reviewer who has seen nothing else: do the findings sound obvious, or like the system simply did what it was told? The fix is usually framing, not more experiments. Get reviews early and often (`research` skill, 1.6).
+When a finding sounds obvious, or like the system simply did what it was told, the fix is usually framing, not more experiments. Then get real reviews early and often (`research` skill, 1.6).
 
 # Part 2. Detailed rules (for the agent; students are welcome to read them)
 
