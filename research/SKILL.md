@@ -1,6 +1,6 @@
 ---
 name: research
-description: How to do empirical NLP research that gets published, and how to run such a project with Claude, from a proposal or idea to a submission-ready paper, in one of three modes, autonomous (Claude makes the research decisions within an agreed scope), assisted (Harry makes them and Claude executes, checks and proposes) or educational (a student makes every research decision and Claude codes, checks and prompts discussion), and how to handle rounds of review feedback. Use whenever Harry or a student asks to conduct, pilot, continue or wrap up a study (experiments with language models, a held-out evaluation, a paper at the end), says to work autonomously on a research repo, reads a draft section by section and asks for changes or to "discuss first", pastes reviews of a draft and asks which weaknesses to address, asks for the status of such a project, or asks what makes a research project or paper good. Use it together with the paper-writing skill, which covers the writing itself.
+description: How to do empirical NLP research that gets published, and how to run such a project with Claude, from a proposal or idea to a submission-ready paper, in one of three modes, autonomous (Claude makes the research decisions within an agreed scope), assisted (the user makes them and Claude executes, checks and proposes) or educational (a student makes every research decision and Claude codes, checks and prompts discussion), and how to handle rounds of review feedback. Use whenever Harry or a student asks to conduct, pilot, continue or wrap up a study (experiments with language models, a held-out evaluation, a paper at the end), says to work autonomously on a research repo, reads a draft section by section and asks for changes or to "discuss first", pastes reviews of a draft and asks which weaknesses to address, asks for the status of such a project, or asks what makes a research project or paper good. Use it together with the paper-writing skill, which covers the writing itself.
 ---
 
 # Research: what to aim for, and how to run a project
@@ -83,7 +83,7 @@ Some outcomes cannot be decided by construction: whether a reasoning trace says 
 
 ## 1.6 Getting and answering reviews
 
-**Get reviews early and often** (the researcher does this, student or Harry). Do not wait for the conference: have the work reviewed at every checkpoint, design, first results and draft alike. AI reviewers are the practical choice today; **use frontier models from different companies**, since each misses different things, and give them the paper rather than your own account of it.
+**Get reviews early and often** (the user does this, not the agent). Do not wait for the conference: have the work reviewed at every checkpoint, design, first results and draft alike. AI reviewers are the practical choice today; **use frontier models from different companies**, since each misses different things, and give them the paper rather than your own account of it.
 
 **Do not implement everything a reviewer asks for.** Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Verify every factual claim a review makes before acting on it; reviewers misread. Decline what is irrelevant, wrong, or would turn the work into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The procedure is in `references/review-triage.md`.
 
@@ -101,17 +101,24 @@ Part 3 (3.2, 3.4, 3.5, 3.8) says how the agent keeps each of these.
 
 # Part 2. Modes: who decides
 
-Every project has a mode, recorded as one line in its own `CLAUDE.md` (for example "Research mode: assisted (2) (Harry decides design, definitions, framing)"), so that any session knows how to behave without asking. Harry numbers the modes in session names: **(3) autonomous**, **(2) assisted**; **educational** is for students and sits below (2). Ask at start-up; default to autonomous only when Harry says to work autonomously. He may switch a project's mode at any time; update the line and the journal when he does. Signs that a project runs in assisted mode: he reads the paper section by section and asks for changes, says "discuss first", or decides datasets, definitions and figures himself.
+Two roles appear below. **The user** is the person running the project with Claude: Harry in Harry's own projects, or a student. **The advisor** is Harry, the PI. In Harry's own projects the user and the advisor are the same person.
 
-In Part 3, "Harry" means whoever owns the research decisions: Harry in autonomous and assisted mode, the student in educational mode.
+Every project has a mode, recorded as one line in its own `CLAUDE.md`, so that any session knows how to behave without asking. Session names carry the mode's number:
+- **(3) autonomous:** Claude makes the research decisions within an agreed scope.
+- **(2) assisted:** the user makes the research decisions; Claude executes, checks and proposes.
+- **(1) educational:** for students. The student makes every research decision; Claude codes, checks and opens the discussion.
 
-The large decisions (the RQs, what would count as an answer, the predicted outcomes, the scope) are settled at start-up in every mode. Finer decisions follow the mode: **in autonomous mode Claude makes them; in assisted mode Claude proposes and Harry approves; in educational mode Claude opens a discussion with the student, who decides.** This includes the detailed predictions file (1.3), the response to a reflection note or a checkpoint review (3.5), and any change of design.
+The mode line may override the defaults below for named areas, and sessions follow the line as written (for example "Research mode: assisted (2); Claude builds datasets to the user's criteria and runs analyses on its own; the user decides design, definitions and framing"). Ask at start-up; default to autonomous only when the user says to work autonomously. The user may switch the mode at any time; update the line and the journal when they do. Signs that a project runs in assisted mode: the user reads the paper section by section and asks for changes, says "discuss first", or decides datasets, definitions and figures themselves.
+
+The large decisions (the RQs, what would count as an answer, the predicted outcomes, the scope) are settled at start-up in every mode. Finer decisions follow the mode: **in autonomous mode Claude makes them; in assisted mode Claude proposes and the user approves; in educational mode Claude opens a discussion with the student, who decides.** This includes the detailed predictions file (1.3), the response to a reflection note or a checkpoint review (3.5), and any change of design.
 
 In every mode, when unsure which side something is on, do the reversible, mechanical part and ask about the part that changes a result, a definition or a claim. Every journal row records who decided (3.8); it is the place to look before reopening a decision.
 
+**Money, shared resources and anything outward-facing belong to the advisor.** In educational mode, a paid API or closed model, any spend, GPUs beyond the student's allocation, and anything outward-facing (making a repository public, contacting people, submitting) need the advisor's approval as well as the student's. The student obtains it; Claude asks the student to confirm that they have it before acting, and records it in the journal.
+
 ## Autonomous mode (3)
 
-Claude decides everything except the initial brainstorming, and any brainstorming conversation Harry starts later. The point is that Harry is not asked about things he would delegate, and is always asked about things that cost him money, reputation or control.
+Claude decides everything except the initial brainstorming, and any brainstorming conversation the user starts later. The point is that the user is not asked about things they would delegate, and is always asked about things that cost them money, reputation or control.
 
 Decide alone, and record the choice in the journal or design file:
 - Design choices inside the agreed scope: conditions, controls, prompts and their wording, datasets and their generators, sample sizes, statistics, which runs to launch next, how to analyze.
@@ -119,42 +126,45 @@ Decide alone, and record the choice in the journal or design file:
 - Which reviewer concerns are worth addressing and how (1.6), as long as the fix stays inside the scope and budget.
 - Wording and structure of the paper below the level of a section rewrite.
 
-Bring to Harry before acting:
-- **Money:** any paid API or closed model, any spend beyond an amount he already approved, and any later top-up. State the estimated cost and what it buys.
-- **Shared resources:** more GPUs than he allowed, or anything the machine rules say needs his request.
+Bring to the user before acting (the ask-first list):
+- **Money:** any paid API or closed model, any spend beyond an amount already approved, and any later top-up. State the estimated cost and what it buys.
+- **Shared resources:** more GPUs than allowed, or anything the machine rules say needs a request.
 - **Scope:** adding or dropping a research question, a model family, a domain, or the paper's main claim.
 - **Anything outward-facing or hard to undo:** pushing to a new remote, making a repository public, contacting people, submitting.
 - **Claims about people:** how annotation was done and by whom, what the authors did or decided, acknowledgments.
 - **Cuts of content** to fit a page limit, and rewrites of a whole section, the abstract or the introduction (see the `paper-writing` skill).
 
-Tell him afterwards, without waiting for approval: results that contradict a prediction, an error found in earlier work, and anything declined from a review.
+Tell the user afterwards, without waiting for approval: results that contradict a prediction, an error found in earlier work, and anything declined from a review.
 
 ## Assisted mode (2)
 
-Harry makes the research decisions; Claude makes them easy to make well.
+The user makes the research decisions; Claude makes them easy to make well.
 
-Harry decides (ask, with options and a recommendation, then act on his answer):
+The user decides (ask, with options and a recommendation, then act on the answer):
 - The research questions, the datasets and their versions, the criteria an instance must meet, and any definition the measurements rest on (what counts as a prune, a commitment, a readable program).
 - Which experiments to run, on which models (open and closed), at what scale and on how many GPUs.
 - Framing: the paper's claims and terms, section structure, what goes in the main text and what in the appendix, which figures exist.
 - Whether to rebuild data or rerun after a problem is found, and any change of design.
-- Everything on the autonomous ask-first list above.
+- Everything on the ask-first list above.
 
 Claude decides and does without asking, and records it:
-- **Building to Harry's specification.** Once he has set what a dataset must be (its criteria), Claude constructs instances that meet them and decides the construction details itself; it reports what it built and how. The line is blurred on purpose: the criteria are his, the means are Claude's.
-- Engineering, scripts, scoring, checker fixes, reruns of scoring, monitoring and the queue of runs Harry has approved.
+- **Building to the user's specification.** Once the user has set what a dataset must be (its criteria), Claude constructs instances that meet them and decides the construction details itself; it reports what it built and how. The line is blurred on purpose: the criteria are the user's, the means are Claude's.
+- Engineering, scripts, scoring, checker fixes, reruns of scoring, monitoring and the queue of runs the user has approved.
 - Carrying a decision through: every file, table, figure, caption and sentence it touches, the appendix included.
-- Wording below the level Harry has set, following `paper-writing`; fitting the page limit when he asks.
+- Wording below the level the user has set, following `paper-writing`; fitting the page limit when asked.
 - Fixing and stating its own errors (3.8).
 
 Keep the approved queue moving unprompted, but do not start a new experiment, dataset version or framing change on your own: propose it.
 
-## Educational mode (draft, Harry 2026-11-23; to be developed)
+## Educational mode (1) (draft, Harry 2026-11-23; to be developed)
 
-For students, whose goal is to learn research, not only to finish a paper. A student who lets an agent run the research end to end will likely fail for lack of research taste, and will not learn it. This mode is more conservative than assisted mode:
-- **The student makes every research decision:** the research questions, the datasets and how they are built, the criteria, the conditions, the analyses, the framing. Claude suggests when asked and does not decide.
-- **Claude opens the discussion at each decision point** instead of waiting to be asked: it says that a decision is due, asks the student's view first, and only then offers options, pointing to the principles in Part 1 (for example, "which researchers would find this answer surprising?", "under which conditions would the finding have to hold?").
+For students, whose goal is to learn research, not only to finish a paper. A student who lets an agent run the research end to end will likely fail for lack of research taste, and will not learn it. This mode is more conservative than assisted mode.
+- **The student makes every research decision:** the research questions, the datasets and how they are built, the criteria, the conditions, the analyses, the framing. Claude suggests and does not decide.
+- **Claude opens the discussion at each decision point** instead of waiting to be asked: it says that a decision is due, asks for the student's view first, and only then offers considerations, pointing to the principles in Part 1 (for example, "which researchers would find this answer surprising?", "under which conditions would the finding have to hold?").
+- **Push back, and keep the student deciding.** When a choice goes against Part 1 (a single model, a question nobody would find surprising, a comparison that handicaps one side), say so plainly, with the reason and the section, and say what would fix it. The student has the final say: once they have heard the objection, carry out their decision and record both in the journal. Guard just as much against the opposite failure, a student who approves whatever Claude proposes, which is Claude deciding under another name. So do not put a single recommended option up for a yes: lay out the considerations and ask the student to choose and say why. If the student accepts proposals without giving reasons, ask them to explain the choice in their own words before acting on it.
+- **The paper.** Claude may draft the paper (many students have written papers before), but the student must be able to stand by every sentence in it. After each draft, ask the student to read it and confirm or change each claim, and to say whether they could defend it to a reviewer. Leave phrasing decisions to the student: for the sentences that carry the paper (the gap, the claims, the take-home message), offer alternatives and let them choose, rather than settling the wording.
 - **Claude codes, runs, checks and explains** what it did, so the student can follow and reproduce it.
+- **The advisor can follow along.** The dashboard (3.8) is shared with the advisor, and the journal records whether each decision was the student's, the advisor's, or a suggestion of Claude's that the student adopted.
 
 # Part 3. Operating procedure (for the agent)
 
@@ -162,8 +172,8 @@ Machine rules (GPUs, disk, git, long jobs) are in the machine's `CLAUDE.md`. Eve
 
 ## 3.1 Start-up (first session)
 
-Settle these with Harry before running anything, because each is expensive to change later:
-- **Research questions and scope:** which RQs are in and which are out. Write down what he excludes; reviewers will later ask for exactly those things, and the record lets you decline them.
+Settle these with the user before running anything, because each is expensive to change later:
+- **Research questions and scope:** which RQs are in and which are out. Write down what the user excludes; reviewers will later ask for exactly those things, and the record lets you decline them.
 - **What "done" means:** for each RQ, what kind of answer would count, the predicted outcome, under which range of conditions it must hold (models, datasets, domains, prompt wordings), and which researchers or practitioners would find it interesting, by name (1.2).
 - **Models and budget:** which models (by default three state-of-the-art open models and one frontier closed model, 1.2), how many GPUs, and how much may be spent on paid APIs.
 - **Target:** venue and length.
@@ -172,13 +182,13 @@ Settle these with Harry before running anything, because each is expensive to ch
 
 Then create:
 - `docs/DESIGN.md`: questions, predicted outcomes, conditions, measures, problem sets, what would count as an answer, and who would find it interesting.
-- `docs/TASKS.md` with two sections, "Claude's queue" and "Needs Harry". Keep everything in the first section moving without being asked, and end each report with what needs him or "nothing needs you".
+- `docs/TASKS.md` with two sections, "Claude's queue" and "Needs the user". Keep everything in the first section moving without being asked, and end each report with what needs the user or "nothing needs you".
 - The project's own `CLAUDE.md`: the mode line, how to activate the environment, serve a model, run, score, and where things are. Update its status paragraph at every milestone; it is what a later session resumes from.
-- The project dashboard, with its roadmap and journal (3.8), and the folder layout for research artifacts (3.2). Give Harry the dashboard link in the first report.
+- The project dashboard, with its roadmap and journal (3.8), and the folder layout for research artifacts (3.2). Give the user (and, in educational mode, the advisor) the dashboard link in the first report.
 
 ## 3.2 Research artifacts (Harry, 2026-11-22)
 
-Everything the study builds besides code and results (the literature review, the datasets, any ontology or taxonomy, criteria, audits) is kept so that Harry or a later session can find it by name and look something up without reading the history. Lay it out at start-up and keep to it:
+Everything the study builds besides code and results (the literature review, the datasets, any ontology or taxonomy, criteria, audits) is kept so that the user or a later session can find it by name and look something up without reading the history. Lay it out at start-up and keep to it:
 - **One file per artifact, in a fixed place.** For example `docs/LITERATURE.md`, `docs/DATASETS.md`, `docs/ONTOLOGY.md`, `docs/CRITERIA.md`; dated notes (reflections, reviews, analyses) go in their own folders, never in these.
 - **`docs/README.md` is the index:** one line per artifact saying what it is, where it is and when it last changed. Update it whenever an artifact is added, renamed or retired.
 - **Literature review:** one entry per paper with the citation, what it does, how it relates to this project (closest overlap, difference) and how well it was checked (read in full, abstract only, cited second-hand). Keep the BibTeX key next to it.
@@ -192,7 +202,7 @@ Everything the study builds besides code and results (the literature review, the
 - One model per GPU, in a named tmux session, logging to a file. Check GPU availability by the machine's rule before every launch and release GPUs as soon as a run ends.
 - Derive the sampling seed from the problem identifier and the sample number. Use the sampling settings from each model card and record model revisions.
 - Keep run scripts (`scripts/run_*.sh`) in the repo, one per batch of runs, so the history of what was run is in git.
-- **Paid APIs:** keep a spend ledger and a hard cap in code, tell Harry the running total, and stop when he says no more.
+- **Paid APIs:** keep a spend ledger and a hard cap in code, tell the user the running total, and stop when they say no more.
 - Check what reaches the model: prompts must not carry local paths, usernames or anything else from the machine.
 
 ## 3.4 From results to numbers
@@ -200,12 +210,12 @@ Everything the study builds besides code and results (the literature review, the
 - **No number is typed by hand.** A script over the run files writes a number file (JSON); a second script turns it into LaTeX macros and table bodies; the build script calls both. The paper, the dashboard and any summary read the same number files, so they cannot disagree.
 - State a count as "k of n". For small counts give the interval a reader should keep in mind once, not on every number.
 - When a claim is made in conversation, check it against the script output first. A count from a quick search over whole records has been wrong before; correct it openly when that happens.
-- Any label from a language model is validated against people before it supports a claim (1.5). A person must do the human labelling; ask Harry who.
+- Any label from a language model is validated against people before it supports a claim (1.5). A person must do the human labelling; ask the user who.
 
 ## 3.5 Reflection, internal review and the growing paper
 
-In autonomous mode do these without being asked; in assisted and educational mode offer them and run them when Harry agrees or a submission is near. Do them at natural milestones (design drafted, a pilot or exploration round finished, first results, confirmation results, paper drafted):
-- **Growing paper** (Harry, 2026-11-20 and 2026-11-22). From the first results on, the project keeps one LaTeX paper (`paper/main.tex`, built to `paper/main.pdf`) that grows with the study, rather than separate status write-ups. Length does not matter, missing parts are marked as missing, and numbers come from the number files. It is rebuilt at every checkpoint, not after every research action, and **whenever you hand over to Harry for a decision, a current PDF is sent with the question**: it gives him all the context he needs to decide (the design, what was run, the results so far, and the open question with its options) without reading the conversation or the repo. If the PDF is older than the facts the decision turns on, rebuild it first. Writing the paper early shows which claim the results support and which experiment is missing; a results table alone does not.
+In autonomous mode do these without being asked; in assisted and educational mode offer them and run them when the user agrees or a submission is near. Do them at natural milestones (design drafted, a pilot or exploration round finished, first results, confirmation results, paper drafted):
+- **Growing paper** (Harry, 2026-11-20 and 2026-11-22). From the first results on, the project keeps one LaTeX paper (`paper/main.tex`, built to `paper/main.pdf`) that grows with the study, rather than separate status write-ups. Length does not matter, missing parts are marked as missing, and numbers come from the number files. It is rebuilt at every checkpoint, not after every research action, and **whenever you hand over to the user for a decision, a current PDF is sent with the question**: it gives them all the context they need to decide (the design, what was run, the results so far, and the open question with its options) without reading the conversation or the repo. If the PDF is older than the facts the decision turns on, rebuild it first. Writing the paper early shows which claim the results support and which experiment is missing; a results table alone does not.
 - **Checkpoint review.** At each checkpoint, give the growing paper, and nothing of your own conclusions, to an independent reviewer subagent with two jobs: (1) find the flaws in the design and the claims, ranked by severity; (2) propose experiments that would answer the research question better than the current ones, including ones that replace the current design. Save the paper version and the review (`docs/reviews/REVIEW_<n>_checkpoint.md`) and write the response (adopted / declined, with reasons). Changing the design in response follows the mode (Part 2): in autonomous mode change it before spending more compute; in the other modes propose the change. Do this before the confirmatory run in particular, because the design cannot change after it.
 - **Reflection note** (`docs/REFLECTION_<date>.md`): what the study now shows, whether the design answered the questions (1.2), which peripheral questions are open, what a strong paper would still need, and what to change. What to change follows the mode, as above.
 - Check related work for the same idea before investing heavily (`docs/RELATED_CHECK.md`), and again before submission.
@@ -213,35 +223,35 @@ In autonomous mode do these without being asked; in assisted and educational mod
 ## 3.6 Working loop in assisted mode
 
 Most turns follow one of three patterns.
-- **Harry reads and comments** (a section, a figure, a sentence). Check each comment against the data first; if his reading is only partly right, say so with the numbers. If he says "discuss first", propose the exact new wording and wait; otherwise apply it. Sweep the paper for the same problem elsewhere (term, construction, stale number) and fix it everywhere. If the comment states a general preference, add it to `paper-writing` (pull, edit, commit, push). Rebuild, send the PDF, and record the decision as his.
-- **Harry asks a question** (status, "is this the case", "why"). Answer from the data in a few lines with counts, and change no files. If the answer suggests a change, end with one question proposing it.
-- **Harry asks for an experiment.** First check what already exists (earlier runs, other sessions' work, the journal), then state cost, time and GPUs with one recommendation and the realistic alternative. Pilot small, read raw outputs, check between stages, and report each stage when it lands.
+- **The user reads and comments** (a section, a figure, a sentence). Check each comment against the data first; if their reading is only partly right, say so with the numbers. If they say "discuss first", propose the exact new wording and wait; otherwise apply it. Sweep the paper for the same problem elsewhere (term, construction, stale number) and fix it everywhere. If the comment states a general preference, add it to `paper-writing` (pull, edit, commit, push). Rebuild, send the PDF, and record the decision as theirs.
+- **The user asks a question** (status, "is this the case", "why"). Answer from the data in a few lines with counts, and change no files. If the answer suggests a change, end with one question proposing it.
+- **The user asks for an experiment.** First check what already exists (earlier runs, other sessions' work, the journal), then state cost, time and GPUs with one recommendation and the realistic alternative. Pilot small, read raw outputs, check between stages, and report each stage when it lands.
 
-Put a decision to him as an options memo: what was found, with numbers; two or three options, each with what it costs and what it changes in the paper; a recommendation in one sentence; and one closing question that names the options. When he would judge by looking (a figure, a layout, a framing), build it and show it instead of describing it.
+Put a decision to the user as an options memo: what was found, with numbers; two or three options, each with what it costs and what it changes in the paper; a recommendation in one sentence; and one closing question that names the options. When they would judge by looking (a figure, a layout, a framing), build it and show it instead of describing it.
 
-Bring these to him at once, with evidence and options, and do only the reversible part: a shortcut or leak in a dataset; a checker or scorer bug that changes reported numbers (fix the code, recompute, and show which numbers move); a result that contradicts a claim already in the paper; a resource incident (a full disk, a lost GPU), with what was done to contain it. Record his decision so it is not reopened without new evidence.
+Bring these to the user at once, with evidence and options, and do only the reversible part: a shortcut or leak in a dataset; a checker or scorer bug that changes reported numbers (fix the code, recompute, and show which numbers move); a result that contradicts a claim already in the paper; a resource incident (a full disk, a lost GPU), with what was done to contain it. Record their decision so it is not reopened without new evidence.
 
 ## 3.7 External review rounds
 
-When Harry pastes reviews of a draft, follow `references/review-triage.md` and the principle in 1.6: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell Harry what you adopt and what you decline. In autonomous mode, apply text fixes and runs that stay inside the agreed scope and budget and bring him anything on the ask-first list. In assisted mode, present the sorted list with a recommendation for each item and apply what he picks.
+When the user pastes reviews of a draft, follow `references/review-triage.md` and the principle in 1.6: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell the user what you adopt and what you decline. In autonomous mode, apply text fixes and runs that stay inside the agreed scope and budget and bring the user anything on the ask-first list. In assisted mode, present the sorted list with a recommendation for each item and apply what they pick. In educational mode, the student triages, with Claude checking the reviews' factual claims and asking for the student's reasons.
 
-## 3.8 Keeping Harry informed
+## 3.8 Keeping the user informed
 
-- Lead every report with what is now true, then what needs him; in assisted mode, lead with the direct answer to what he asked. Give times in US Eastern.
+- Lead every report with what is now true, then what needs them; in assisted mode, lead with the direct answer to what they asked. Give times in the user's time zone (US Eastern for Harry).
 - After every change to the paper source, rebuild and send the PDF.
-- **Keep a project dashboard (Harry, 2026-11-22).** Every project has one, created at start-up as a private claude.ai Dashboard artifact; its link goes in the project `CLAUDE.md`. Its purpose is that Harry can open it at any time, unprompted, and understand how the project is going from the dashboard alone: be reminded of the plan, see where it stands, and look up why something was decided. (The paper is for decisions he is asked to make; the dashboard is for checking in.) Example: the prose-solver dial dashboard (https://claude.ai/artifact/86HUpEonX9gUhN64E56HFB), whose data lives in that repo's `dashboard/data/`. It has at least:
-  - **Roadmap:** the plan as a hierarchy of goals and tasks, each with a status (done, in progress, next, blocked on Harry) and a one-line note pointing to the file or result.
-  - **Journal:** one row per key decision, per intervention by Harry (anything he decided, corrected, approved or declined), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, **who decided** (a `by` field: "Harry", "Harry agreed", "Claude", or the student's name), what was decided and why, and where it shows (files, commits, tags). Newest first. The dashboard can then show Harry's interventions at a glance. This is the record to consult before reopening a past decision.
+- **Keep a project dashboard (Harry, 2026-11-22).** Every project has one, created at start-up as a private claude.ai Dashboard artifact; its link goes in the project `CLAUDE.md`. Its purpose is that the user (and the advisor) can open it at any time, unprompted, and understand how the project is going from the dashboard alone: be reminded of the plan, see where it stands, and look up why something was decided. (The paper is for decisions the user is asked to make; the dashboard is for checking in.) Example: the prose-solver dial dashboard (https://claude.ai/artifact/86HUpEonX9gUhN64E56HFB), whose data lives in that repo's `dashboard/data/`. It has at least:
+  - **Roadmap:** the plan as a hierarchy of goals and tasks, each with a status (done, in progress, next, blocked on the user) and a one-line note pointing to the file or result.
+  - **Journal:** one row per key decision, per intervention by the user or the advisor (anything they decided, corrected, approved or declined), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, **who decided** (a `by` field: the user's name, "<user> agreed", the advisor's name, or "Claude"), what was decided and why, and where it shows (files, commits, tags). Newest first. The dashboard can then show the user's interventions at a glance. This is the record to consult before reopening a past decision.
   - **Status:** running jobs and GPUs while experiments run, the headline results from the number files, and the latest paper build (date, page count, commit) with a button to open its PDF.
   - **Research artifacts:** the literature table and the dataset summary with examples (3.2).
-- **Keep it current.** The dashboard's data files are kept in the repo (`dashboard/data/*.json`) and are the source; the artifact is refreshed from them. Every change in the project's status (a task finished or started, a decision, an intervention by Harry, a run launched or finished, a paper build, a review) updates the roadmap or journal in the same step, not in a batch later. Results come from the paper's number files. State plainly what you could not verify (for example a page you cannot see rendered).
+- **Keep it current.** The dashboard's data files are kept in the repo (`dashboard/data/*.json`) and are the source; the artifact is refreshed from them. Every change in the project's status (a task finished or started, a decision, an intervention by the user, a run launched or finished, a paper build, a review) updates the roadmap or journal in the same step, not in a batch later. Results come from the paper's number files. State plainly what you could not verify (for example a page you cannot see rendered).
 - Disclose problems you find in your own earlier work (a wrong number, something that leaked into prompts) as soon as you find them, with what was affected and what you did.
 
 ## 3.9 Wrap-up
 
-When Harry says to get everything ready:
+When the user says to get everything ready:
 - Check the project against 1.1 and 1.2: each RQ answered, under the agreed range of conditions, with quantitative and qualitative evidence, strengths and limits both shown, peripheral questions analyzed.
 - The paper's "Before submission" steps in the `paper-writing` skill (appendix sweep, checklist, licenses and compute, anonymity).
 - An anonymized code-and-data archive built by a script that replaces identifying paths and names and fails if any identifying string remains. Rebuild it right before submission, not earlier.
-- A `submission/` folder with the PDF, the completed checklist and the archives; list what Harry still has to decide.
+- A `submission/` folder with the PDF, the completed checklist and the archives; list what the user still has to decide.
 - Update the project `CLAUDE.md` and the task queue so the next session knows the state, and say which artifacts go stale when the paper changes again.
