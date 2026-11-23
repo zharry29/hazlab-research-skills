@@ -1,30 +1,48 @@
 ---
 name: paper-writing
-description: Harry's requirements for writing a research paper. Use when drafting, revising or reviewing any part of a paper (abstract, introduction, related work, methods, results, figures, tables, citations and BibTeX, appendix, submission checklists and preprints), in any project.
+description: How to write a research paper that gets its findings across, for Harry, Harry's students and their agents. Part 1 is a short set of principles for students; Part 2 holds the detailed rules agents apply. Use when drafting, revising or reviewing any part of a paper (abstract, introduction, related work, methods, results, figures, tables, citations and BibTeX, appendix, submission checklists and preprints), in any project, or when a student asks how to write a paper.
 ---
 
 # Paper writing
 
+**Part 1** is a short set of principles for students: read it before writing a first draft. **Part 2** holds the detailed rules that agents apply when they write or revise, section by section. What makes the research itself worth publishing is in the `research` skill.
+
+# Part 1. Principles (for students and agents)
+
+**1. Know your research questions and findings before you write, and write early.** A paper reports the answers to one or more research questions (RQs), with the evidence for each (`research` skill, 1.1 and 1.2). If you cannot state each RQ and its answer in one sentence, the paper is not ready to be written, but the draft will show you that: start the paper with the first results and let it grow with the study.
+
+**2. Name the gap, clearly and concretely.** The reader must know what earlier work did and exactly what it left open that this paper answers. Say it in their core terms, not through an abstraction they have to decode, and make it concrete with an example. Raise the stakes: say why the gap matters and who is harmed if it stays open. A vague gap is the most common reason an introduction fails.
+
+**3. The abstract has five parts, one or two sentences each:** (1) why the problem matters, (2) the gap, (3) how we fill it, (4) the outcome, from the results, (5) the outlook, from the analysis. This is also your pitch in conversation. The most common mistake is missing the last two.
+
+**4. The introduction expands the abstract, and should convince on its own.** A reader who reads only the introduction should be convinced by your conclusions. Each paragraph has one job: the stakes, the gap, what we study, the findings. Figure 1, on the first page, shows the core design with a real example.
+
+**5. Organize the results by research question, and each RQ by findings.** Results and discussion go in one section, with one part per RQ. Each finding paragraph opens with a sentence that states the finding and closes with a sentence that says what it means and whether the behavior is desirable. Back every finding with numbers (how many) and examples (what it looks like). Anything that does not help answer an RQ does not belong in the paper.
+
+**6. A few strong findings, and one take-home message.** Report two or three findings in the abstract and introduction; the minor ones stay in the body. End on one take-home message, and keep it the same in the abstract, the introduction, the summary of the results and the conclusion. Every finding carries the paper's stance: never leave the reader asking "is that a problem?"
+
+**7. One term per concept, defined before it is used.** Pick one word for each thing and use it everywhere, in figures and tables too. Define every term the paper coins, and check that a word means to experts in the field what you mean by it.
+
+**8. Every sentence is plain on first reading.** Say a thing once, directly, without colloquial phrasing. State the positive claim instead of "X is Y, not Z". Give amounts from the counts ("in 41 of 50", "about half") instead of vague comparisons.
+
+**9. Claim exactly what the evidence supports.** Scope every general statement to what was tested. Every number comes from a script over the current results, never typed by hand. Frame a negative result as a property of the system studied ("the models are unable to..."), not of your attempts ("nothing we tried...").
+
+**10. Related work is organized by area.** Choose a few areas to survey. In each, give what a reader needs to understand the contribution, and how the closest work differs from yours. A long paper has at least 30 citations there; take every BibTeX entry from the ACL Anthology or the venue, never from memory.
+
+**11. Figures carry the message.** Readers look at figures first. Draw them from real instances and results, aim for about one per page, make the text legible at print size, and discuss every figure in the text.
+
+**12. Read it as a critical reviewer before anyone else does.** Read the abstract and introduction as a reviewer who has seen nothing else: do the findings sound obvious, or like the system simply did what it was told? The fix is usually framing, not more experiments. Get reviews early and often (`research` skill, 1.6).
+
+# Part 2. Detailed rules (for the agent; students are welcome to read them)
+
 Apply these rules whenever you write or revise a paper. They hold in every project; a project's own notes add to them.
 
-## Working with Harry
-- Before a big rewrite (a section, the intro, the abstract), propose how it can be strengthened and discuss; apply the version he picks. Rewrite the introduction one paragraph at a time.
-- When he questions a claim or offers a reading of the results, check it against the numbers first and answer with them. Say so when the data supports his reading only in part; don't reword the paper to fit a reading the data does not carry.
-- When he asks for an opinion on framing, give one, then make the change if you agree, and say what in the paper still differs from his wording and why.
-- Write succinctly from the start, but don't trim to fit the page limit until the paper is nearly final. When that time comes, propose the cuts as a list with the space each saves, plus a few reserves, and apply them only after he approves.
-
-## Anonymity and self-reference
-- Never refer to the authors' earlier papers as "we", "our previous study" or "our own analysis". Cite them in the third person ("Amonkar et al. (2026) found..."), in every section.
-- Before any submission build, check the author block and the style option (for example `review` vs `preprint` in the ACL style). While drafting, keep whatever mode the user chose.
-
-## Terminology
-- Use one term per concept. If two words mean the same thing (for example "prose" and "reasoning trace"), pick one. When a term is renamed, change it everywhere, including figures, tables, captions and the appendix.
-- Define every term and abbreviation before using it. Don't abbreviate in the introduction; define the abbreviation in the body before its first use. A term the paper coins (for example "inherit") must be introduced explicitly.
-- Check each technical term against how experts in that field use it (for example, imagine readers from the programming-languages community). Name the concept rather than the tool, and mention the tool once.
-- Give the categories of a taxonomy or ontology parallel, self-describing names (for example components of the same object, or Existence vs. Extent).
-- Avoid label collisions: don't use similar labels for different kinds of things (for example hypothesis "H2" and ontology node "A2") in the same passage.
-- Choose a word for what it claims. A formalization, label or answer that is correct by construction is the "ground truth"; "reference" only says that something is compared against and does not imply that it is correct. Keep "reference" for what other work compares with.
-- Names the paper gives to its conditions, messages or settings (for example Demand, Exit) are set apart typographically (small capitals through one macro), the same way in the text, tables, captions and figure labels, and the convention is stated once where the names are introduced. Where the same word is meant in its everyday sense, use another phrase ("a request for a plan"), so that a styled name always means the condition.
+## Working with the user
+- Before a big rewrite (a section, the intro, the abstract), propose how it can be strengthened and discuss; apply the version the user picks. Rewrite the introduction one paragraph at a time.
+- When the user questions a claim or offers a reading of the results, check it against the numbers first and answer with them. Say so when the data supports their reading only in part; don't reword the paper to fit a reading the data does not carry.
+- When the user asks for an opinion on framing, give one, then make the change if you agree, and say what in the paper still differs from their wording and why.
+- Write succinctly from the start, but don't trim to fit the page limit until the paper is nearly final. When that time comes, propose the cuts as a list with the space each saves, plus a few reserves, and apply them only after the user approves.
+- In educational mode (see the `research` skill), the student must be able to stand by every sentence: leave phrasing decisions to them, and for the sentences that carry the paper (the gap, the claims, the take-home message) offer alternatives rather than settling the wording.
 
 ## Abstract
 - Five components, one or two sentences each, in the same order as the introduction (Harry's guide, December 2025): (1) the significance of the problem (background and stakes); (2) the gap; (3) how we fill it; (4) the outcome, from the results; (5) the outlook, from the analysis (what the analysis shows and what it implies). This is also how to pitch the research in conversation. The most common mistake is missing the last two. Example, for faithful chain-of-thought: "LLMs can now solve complex problems like math, with promise in education, science and engineering. However, chain-of-thought methods are neither robust nor faithful, often hallucinating facts without causality, which raises safety concerns. We propose faithful CoT, where the LLM generates executable code rather than a textual thinking process, leading to deterministic solutions. On 6 datasets across domains, it outperforms vanilla CoT while being interpretable and verifiable by nature. Our analysis shows that it greatly reduces hallucination, and the remainder is easy for lay users to identify, which opens use in high-stakes domains."
@@ -88,7 +106,11 @@ Paragraph 4 (key findings):
 - Make the paper's position clear: what the desired behavior is, and whether the bad behavior is provoked by the setup or happens unprompted. Unprompted behavior is the stronger argument that it is dangerous; state how far the data supports it.
 - Close with the one-sentence take-home message, the same one as in the abstract.
 
-Every sentence:
+Devil's-advocate test: when the abstract and introduction are drafted, read them as a critical reviewer who has seen nothing else and ask whether the findings sound obvious, or whether the system is simply doing what it was told. If so, the fix is usually framing, not new experiments: lead with the results a reader would not predict, and make the system design (not the model's character) the subject. Afterwards, bring the Results headings and the Conclusion in line with the findings as now stated.
+
+Detailed comparison with prior work and most citations belong in Related Work, not in the introduction.
+
+## Sentences
 - Each sentence must be understandable on its own on first reading. Avoid sentences that presuppose something not yet said ("because it has no plan" where "if it has no plan" is meant), vague shorthand ("with no inspection of the PDDL", "only the description can"), and idioms that hide the result ("all but disappear": say what remains).
 - Introduce a term the sentence before you use it, and make the connection to the previous sentence explicit when a new concept arrives.
 - Check that a term's everyday meaning doesn't mislead (for example "twins" for a group of three).
@@ -98,11 +120,17 @@ Every sentence:
 - Avoid the "X is Y, not Z" construction and its relatives ("comes from X and not from Y", "not because ..."), in headings as well. State the positive claim; if the rejected alternative matters, give it its own clause with the evidence.
 - No elliptical comparison that leaves the reader to fill in the predicate or the amount ("Gemma says that the problem is unsolvable; Qwen often does"). Say what each one does and how often, from the counts ("before nearly every weakening", "before about half"), and check the quantifier against every condition it covers.
 - Don't use a vague noun where a specific one exists ("a large part that..." : say what the part is, for example "most options").
-These rules hold in every section, not only the introduction. When the user corrects a phrasing in one place, look for the same problem in the rest of the paper and fix it there too.
 
-Devil's-advocate test: when the abstract and introduction are drafted, read them as a critical reviewer who has seen nothing else and ask whether the findings sound obvious, or whether the system is simply doing what it was told. If so, the fix is usually framing, not new experiments: lead with the results a reader would not predict, and make the system design (not the model's character) the subject. Afterwards, bring the Results headings and the Conclusion in line with the findings as now stated.
+These rules hold in every section. When the user corrects a phrasing in one place, look for the same problem in the rest of the paper and fix it there too.
 
-Detailed comparison with prior work and most citations belong in Related Work, not in the introduction.
+## Terminology
+- Use one term per concept. If two words mean the same thing (for example "prose" and "reasoning trace"), pick one. When a term is renamed, change it everywhere, including figures, tables, captions and the appendix.
+- Define every term and abbreviation before using it. Don't abbreviate in the introduction; define the abbreviation in the body before its first use. A term the paper coins (for example "inherit") must be introduced explicitly.
+- Check each technical term against how experts in that field use it (for example, imagine readers from the programming-languages community). Name the concept rather than the tool, and mention the tool once.
+- Give the categories of a taxonomy or ontology parallel, self-describing names (for example components of the same object, or Existence vs. Extent).
+- Avoid label collisions: don't use similar labels for different kinds of things (for example hypothesis "H2" and ontology node "A2") in the same passage.
+- Choose a word for what it claims. A formalization, label or answer that is correct by construction is the "ground truth"; "reference" only says that something is compared against and does not imply that it is correct. Keep "reference" for what other work compares with.
+- Names the paper gives to its conditions, messages or settings (for example Demand, Exit) are set apart typographically (small capitals through one macro), the same way in the text, tables, captions and figure labels, and the convention is stated once where the names are introduced. Where the same word is meant in its everyday sense, use another phrase ("a request for a plan"), so that a styled name always means the condition.
 
 ## Related Work
 From Harry's guide (December 2025):
@@ -158,27 +186,6 @@ From Harry's guide (December 2025):
 - Surface striking or anomalous numbers and explain them. If the cause is a mistake or an artifact, say so in one sentence.
 - Every number comes from a script over the current results. After results change, sweep the text for stale numbers and claims.
 
-## Concision
-- Merge paragraphs that do one job; shorten sections that run long (halving is often right).
-- Cut rhetorical lead-ins ("The division of labor is the point:"), forward pointers that add nothing ("X is studied separately in §6"), and paragraphs that don't support a claim.
-- Save space with run-in headings (`\paragraph{}`), and don't bold inline items such as model names.
-
-## Page limit
-- Once the paper is at the limit, check after every build where the main text ends (a script over the PDF, not by eye), and that Figure 1 is still on the first page.
-- An edit that adds lines needs a matching trim. Look first for paragraphs that end on a very short line; tightening one phrase there recovers a whole line without losing content. A whole sentence or table that has to move goes to the appendix with one sentence left behind.
-- Use the whole limit. The main text ends on the last line of the last allowed page, and Limitations starts at the top of the next one (for an 8-page paper, on page 9). If the main text is short, add substance, not padding: move back analyses that sit in the appendix and concern a setting or figure of the main text, give the numbers for cases that were only summarized, then tighten sentences to land on the boundary. Leave only the remaining detail in the appendix, so that no numbers are repeated.
-- Report every trim made to stay within the limit, and which of them removed content.
-
-## Renaming a term
-- Rename in one pass across the text, captions, table headers and the appendix; check that no instance is left in the PDF.
-- Check the new word against its other uses in the paper and reword any collision.
-- Say what was not renamed (code, data fields, a dashboard, older notes).
-
-## AI-writing audit
-- When asked to remove AI-sounding writing, run the detector or checklist first. If it finds the text clean, make only the edits that are justified, show them, and say that a wholesale rephrase is not warranted; rewording clean text risks consistency.
-- Findings are run-in bold headings on the same line as their text, without numbers.
-- Don't let a paragraph or caption end on a line of only a few words: reword it so the last line is gone or fuller. Check this on the built PDF, with a script.
-
 ## Figures
 - Draw figures from real instances or results, never made-up ones.
 - A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table. A useful guide, though not absolute (Ziyang Li, via Harry): about one figure per page.
@@ -206,6 +213,31 @@ From Harry's guide (December 2025):
 - Before citing a paper, especially a survey, for a specific point, check that it actually covers that point.
 - Cite every named model, tool and dataset; leave no `TODO cite` behind. When the user names a version of a paper to cite, use that one.
 - A named system is cited where its name first appears, which may be a table, a caption or a figure that comes before the first mention in the text. A citation in the introduction that does not give the name does not count.
+
+## Concision
+- Merge paragraphs that do one job; shorten sections that run long (halving is often right).
+- Cut rhetorical lead-ins ("The division of labor is the point:"), forward pointers that add nothing ("X is studied separately in §6"), and paragraphs that don't support a claim.
+- Save space with run-in headings (`\paragraph{}`), and don't bold inline items such as model names.
+
+## Page limit
+- Once the paper is at the limit, check after every build where the main text ends (a script over the PDF, not by eye), and that Figure 1 is still on the first page.
+- An edit that adds lines needs a matching trim. Look first for paragraphs that end on a very short line; tightening one phrase there recovers a whole line without losing content. A whole sentence or table that has to move goes to the appendix with one sentence left behind.
+- Use the whole limit. The main text ends on the last line of the last allowed page, and Limitations starts at the top of the next one (for an 8-page paper, on page 9). If the main text is short, add substance, not padding: move back analyses that sit in the appendix and concern a setting or figure of the main text, give the numbers for cases that were only summarized, then tighten sentences to land on the boundary. Leave only the remaining detail in the appendix, so that no numbers are repeated.
+- Report every trim made to stay within the limit, and which of them removed content.
+
+## Renaming a term
+- Rename in one pass across the text, captions, table headers and the appendix; check that no instance is left in the PDF.
+- Check the new word against its other uses in the paper and reword any collision.
+- Say what was not renamed (code, data fields, a dashboard, older notes).
+
+## AI-writing audit
+- When asked to remove AI-sounding writing, run the detector or checklist first. If it finds the text clean, make only the edits that are justified, show them, and say that a wholesale rephrase is not warranted; rewording clean text risks consistency.
+- Findings are run-in bold headings on the same line as their text, without numbers.
+- Don't let a paragraph or caption end on a line of only a few words: reword it so the last line is gone or fuller. Check this on the built PDF, with a script.
+
+## Anonymity and self-reference
+- Never refer to the authors' earlier papers as "we", "our previous study" or "our own analysis". Cite them in the third person ("Amonkar et al. (2026) found..."), in every section.
+- Before any submission build, check the author block and the style option (for example `review` vs `preprint` in the ACL style). While drafting, keep whatever mode the user chose.
 
 ## Before submission
 Finalize the paper with the venue's submission requirements in mind, not as an afterthought.
