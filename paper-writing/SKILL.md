@@ -27,7 +27,7 @@ Apply these rules whenever you write or revise a paper. They hold in every proje
 - Names the paper gives to its conditions, messages or settings (for example Demand, Exit) are set apart typographically (small capitals through one macro), the same way in the text, tables, captions and figure labels, and the convention is stated once where the names are introduced. Where the same word is meant in its everyday sense, use another phrase ("a request for a plan"), so that a styled name always means the condition.
 
 ## Abstract
-- Follow the same order as the introduction: background and stakes, the gap, what we study and how it fills the gap, the key findings.
+- Five components, one or two sentences each, in the same order as the introduction (Harry's guide, December 2025): (1) the significance of the problem (background and stakes); (2) the gap; (3) how we fill it; (4) the outcome, from the results; (5) the outlook, from the analysis (what the analysis shows and what it implies). This is also how to pitch the research in conversation. The most common mistake is missing the last two. Example, for faithful chain-of-thought: "LLMs can now solve complex problems like math, with promise in education, science and engineering. However, chain-of-thought methods are neither robust nor faithful, often hallucinating facts without causality, which raises safety concerns. We propose faithful CoT, where the LLM generates executable code rather than a textual thinking process, leading to deterministic solutions. On 6 datasets across domains, it outperforms vanilla CoT while being interpretable and verifiable by nature. Our analysis shows that it greatly reduces hallucination, and the remainder is easy for lay users to identify, which opens use in high-stakes domains."
 - No citations and no self-reference. Leave a visible `\todo{}` where results are not in yet; never invent numbers.
 - Keep it to about a quarter of a page.
 - Report headline findings only: the most surprising and important ones, each in plain words. Leave minor findings, per-model detail and exceptions to the body. Use a number only when its meaning is obvious without explanation (one or two in the whole abstract).
@@ -48,6 +48,8 @@ Apply these rules whenever you write or revise a paper. They hold in every proje
 - End with a one-sentence take-home message. Prefer a warning that the data fully supports to a recommendation that depends on caveats, and say who is harmed and how (for example, users receive a wrong result that nothing tells them not to trust).
 
 ## Introduction
+The introduction follows and expands the abstract: usually its first two components become one paragraph, the third a paragraph, and the last two a paragraph. **A reader should be able to read only the introduction and be convinced by the conclusions.** An illustrative figure on page 1 or 2 shows what we do and how it addresses the problem, without details.
+
 Each paragraph has one job. Keep every paragraph sharp and brief, and make sure it does its job.
 1. **Background and stakes.** Say what the area is and why it matters: because many people already work on it, or because the impact is severe. When naming a paradigm, cite a survey for it, and frame it at the right level of generality (for example, language models solving problems predates LLMs).
 2. **The gap.** Make the gap very, very clear. A sharp, concrete example can carry it.
@@ -103,7 +105,11 @@ Devil's-advocate test: when the abstract and introduction are drafted, read them
 Detailed comparison with prior work and most citations belong in Related Work, not in the introduction.
 
 ## Related Work
-No rules yet.
+From Harry's guide (December 2025):
+- In a 4-page short paper, related work is usually folded into the introduction's first two paragraphs. In a long paper it is its own section, built on a literature review (search tools such as AI2 Asta help).
+- First choose a few areas to survey, and structure the section by them. For faithful chain-of-thought, for example: LLMs on symbolic problems (math, symbolic reasoning); LLM code generation and program synthesis; hallucination and faithfulness.
+- In each area, balance (1) what a lay reader needs to know to understand the contribution, which includes papers with clearly different contributions, and (2) how the closest work differs from ours, which includes papers that are substantially similar.
+- As a rule of thumb, a long paper has at least 30 citations here.
 
 ## Datasets and constructions
 - Use plain, customary words for the pieces of a design: "criteria" (one word for all of them, not "window", "conditions" and "requirements"), "dataset" (not "family"), "solver" (not "portfolio"; say once, in the appendix, that several solvers are run and the best answer counts).
@@ -135,6 +141,7 @@ No rules yet.
 - Keep only what a reader needs to follow the findings; put detailed designs in the appendix. When moving a detail there, leave one sentence in the main text that says how it is done.
 
 ## Results
+- Results and discussion go in one section, organized by research question (RQ1, RQ2, ...), unless one table holds all the results and every discussion hinges on it (Harry's guide). An RQ about performance is answered with results that compare the methods; an RQ about a behavior (for example, does the method reduce hallucination?) is answered with an analysis. Give both quantitative evidence (how many) and qualitative evidence (examples). Anything that does not help answer an RQ has no place in the paper.
 - Discuss every part of the paper's framework or ontology in the results, not only the headline parts.
 - Each finding paragraph opens with one sentence that states the finding and closes with one sentence of take-home message: what the finding means and whether the behavior is desirable (for example, by default models are largely unable to help the solver with the blowup of the search space, which is undesirable). Lead with overall performance before the finer findings that explain it.
 - Name the categories of the design (for example core, bulk, decoy) or the dataset's own objects (key, cart), not both in the same discussion.
@@ -174,7 +181,7 @@ No rules yet.
 
 ## Figures
 - Draw figures from real instances or results, never made-up ones.
-- A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table.
+- A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table. A useful guide, though not absolute (Ziyang Li, via Harry): about one figure per page.
 - Put Figure 1 on the first page. It should exemplify the core design with a real instance, and show exactly what is given to the system, what happens at each step, and what comes out. Explain anything a reader would wonder about (for example, why a message is sent twice).
 - Prefer a drawn diagram (boxes, arrows, color for the states that matter) to a box of text. Use the same color for the same meaning across figures.
 - In a caption or figure, leave out model names, instance IDs and other labels that mean nothing to the reader; say that the example is from real data. Make sure the caption states the situation exactly (for example, the formalization starts faithful and is no longer faithful at the end).
