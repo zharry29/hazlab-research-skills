@@ -2,7 +2,7 @@
 
 Personal skills for Claude Code, shared across servers.
 
-- `autonomous-research`: running an empirical research project autonomously, from proposal to submission-ready paper.
+- `research`: doing empirical NLP research and running it with Claude in autonomous, assisted or educational mode (formerly `autonomous-research`).
 - `paper-writing`: requirements for writing a research paper.
 
 ## Install on a new server

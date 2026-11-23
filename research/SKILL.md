@@ -1,11 +1,11 @@
 ---
-name: autonomous-research
+name: research
 description: How to do empirical NLP research that gets published, and how to run such a project with Claude, from a proposal or idea to a submission-ready paper, in one of three modes, autonomous (Claude makes the research decisions within an agreed scope), assisted (Harry makes them and Claude executes, checks and proposes) or educational (a student makes every research decision and Claude codes, checks and prompts discussion), and how to handle rounds of review feedback. Use whenever Harry or a student asks to conduct, pilot, continue or wrap up a study (experiments with language models, a held-out evaluation, a paper at the end), says to work autonomously on a research repo, reads a draft section by section and asks for changes or to "discuss first", pastes reviews of a draft and asks which weaknesses to address, asks for the status of such a project, or asks what makes a research project or paper good. Use it together with the paper-writing skill, which covers the writing itself.
 ---
 
 # Research: what to aim for, and how to run a project
 
-This skill is read by two audiences. **Part 1** is for everyone, students and agents alike: what a publishable result is, when a project is done, and how to design a study whose results can be trusted. **Part 2** says who makes which decisions in each mode. **Part 3** is the operating procedure for the agent only (a student's agent may use it too). How to write the paper is in the `paper-writing` skill.
+This skill is read by two audiences. **Part 1** is for everyone, students and agents alike: what a publishable result is, when a project is done, and how to design, judge, review and organize a study so that its results can be trusted. **Part 2** says who makes which decisions in each mode. **Part 3** is the operating procedure for the agent only (a student's agent may use it too). How to write the paper is in the `paper-writing` skill.
 
 The procedure took a one-page proposal to a full, reviewed paper with little steering (autonomous mode), and ran the prose-solver dial project, where Harry made most research decisions and Claude executed, checked and proposed (assisted mode).
 
@@ -15,29 +15,26 @@ The procedure took a one-page proposal to a full, reviewed paper with little ste
 
 Most of science is communication; only a small part is innovation. You will most likely not think of an idea that is both meaningfully novel and generally useful, and that is fine: trying is fun, and science is mainly about documenting and sharing the *details* around an idea, not the idea itself. Publication, gatekept by reviewers and area chairs, is how that is done.
 
-NLP is an engineering science. A meaningful, typical publication minimally provides an **empirical proof of the limit of a method**:
-- **Empirical proof.** Benchmark results, positive or negative, are imperative; arguments, even theoretical proofs, matter much less. Talk with numbers, not words, in the analysis too.
-- **Limit.** Every method works in some cases and not in others, to different extents. The paper answers *when* and *how much*, clearly and systematically, with that empirical proof.
-- **Method.** Any method, as long as it has not been studied the way you study it. It need not be novel, and usually cannot be: a method usually works because the alternatives have been tried and failed. It can be A', A+B or A&B. How fancy or hard to think of a method is does not count in its favor, and often counts against it.
+NLP is an engineering science. A meaningful, typical publication minimally provides an **empirical proof of the limit of a method**. Each part of that phrase maps onto how a project is run (1.2):
+- **Empirical proof → the finding that answers a research question.** Benchmark results, positive or negative, are imperative; arguments, even theoretical proofs, matter much less. Talk with numbers, not words, in the analysis too. A paper with inconsistent results or a limited evaluation (few domains, datasets, models or metrics) leaves the reader unconvinced.
+- **Limit → the conditions.** Every method works in some cases and not in others, to different extents. The paper answers *when* and *how much*, clearly and systematically, and shows both strengths and weaknesses: a paper that shows only strengths leaves the reader asking where the limit is, and one that shows only weaknesses leaves them asking what the use is.
+- **Method → the subject of study.** Any method, as long as it has not been studied the way you study it. It need not be novel, and usually cannot be: a method usually works because the alternatives have been tried and failed. It can be A', A+B or A&B. How fancy or hard to think of a method is does not count in its favor, and often counts against it.
 
-A paper that misses any of these has a hard time:
-- **No empirical proof:** it argues in words or proofs but has inconsistent results, or a limited evaluation (few domains, datasets, models or metrics).
-- **Only strengths or only weaknesses:** a reader of the first wonders where the limit is; a reader of the second wonders what the use is.
-- **A method, however intuitive or principled, without the two above.**
+We discourage research whose contribution is a variant of a method with an x% gain on a known benchmark and nothing else of significance.
 
 Set empirical proof as the goal before the project starts, track it, and confirm it before submitting. Beyond this minimum, a good paper has a plus or two: a trendy task, a clean formulation, a novel method, an insightful message. In sum, **a paper is published when it is thorough, not when it is novel.**
 
-## 1.2 Research questions, and when a project is done (Harry, 2026-11-23)
+## 1.2 A project is done when its research questions are answered (Harry, 2026-11-23)
 
 A project is done, successfully, when it **thoroughly answers one or more research questions under acceptable conditions.** Everything in the study and the paper is organized around the research questions (RQs); anything that does not help answer one has no place in the paper. Running example: *"What does an LLM formalizer do when given an unsolvable problem?"*
 
 **The finding.**
 - An acceptable answer is a clear behavior, for example "it does not comment on solvability and returns a correct formalization", or "it solves the problem first, decides it is unsolvable, and refuses to formalize".
-- The finding must be **general across a range of reasonable conditions**. A behavior that is only occasionally true is not an acceptable finding.
-- The finding must be **interesting or surprising to some group of researchers. Name that group** (in `docs/DESIGN.md`, and in the paper's framing). An interesting RQ is generally enough for its answer to be interesting.
+- The finding must **hold across a range of reasonable conditions**, or under conditions the paper pins down. A behavior that appears only occasionally, with no account of when, is not a finding; once the conditions under which it appears are established, it is one (that is the limit of 1.1).
+- The finding must be **interesting or surprising to some group of researchers or practitioners. Name them** (in `docs/DESIGN.md`, and let them shape the framing). For the example RQ: Pete Clark, who is intrigued by how LLMs tackle complex problems; the FAA and NASA, who need to know when a requested schedule is impossible so that their aircraft stay safe; and the authors of the many earlier papers on unsolvable and unanswerable questions. An interesting RQ is generally enough for its answer to be interesting.
 - Support every answer with both **quantitative** evidence (how many, how often) and **qualitative** evidence (real examples).
 
-**The conditions.** The conditions under which the RQ is studied must be reasonable and thorough, following the benchmark principles in 1.4 (realistic and measurable). To conclude "it does not comment on solvability", the study needs at least a few models, a few datasets, a few domains, a few wordings of the prompt, and so on. Present your best effort to emulate the real world.
+**The conditions.** The conditions under which the RQ is studied must be reasonable and thorough, following the benchmark principles in 1.4 (realistic and measurable). To conclude "it does not comment on solvability", the study needs a few models, a few datasets, a few domains, a few wordings of the prompt, and so on. Present your best effort to emulate the real world. As a default for models: **three state-of-the-art open models for the full experiments, and one frontier closed model for the experiments that need it** (the headline results), which costs money and needs approval (Part 2).
 
 **The peripheral questions.** Answering the main RQ is not the end. You are obliged to analyze the smaller questions around it, for example:
 - Why does the model behave this way, mechanically? (Often hard to study.)
@@ -46,21 +43,25 @@ A project is done, successfully, when it **thoroughly answers one or more resear
 
 This is how research expands and connects to other work, and it takes real creativity. It often produces new RQs that turn out more interesting or impactful than the original; record them and bring them up.
 
-## 1.3 Design for trust
+## 1.3 Design for rigor and efficiency
 
+**Roll out gradually and watch along the way.** Build datasets and run experiments in stages, from small to large, and look at what each stage shows before committing to the next. Research is volatile: an early stage may change the question, the data or the measure, and the design should leave room for that rather than fix everything up front. One concrete form of this:
 - **Three problem sets.** A small one for debugging prompts and the harness, an exploration set on which settings are developed (not reported), and a held-out confirmation set that is generated only after the design is fixed. Report the confirmation set. Say in the paper where an earlier set is used.
-- **Write predictions before the confirmatory run.** A dated file (`docs/PREDICTIONS_*.md`) with the endpoints, the unit of analysis, the tests and corrections, and a numbered list of contrasts with the predicted direction. Everything else is exploratory and is labelled so in the paper. Report the predictions that failed.
-- **Prefer a measure that needs no judgment.** Design the data so that the outcome is right or wrong by construction (for example a problem with no solution, on which any returned plan is wrong) instead of relying on a model or a person to judge outputs.
-- **Controls that separate explanations.** For each claimed cause, include the condition that removes only that cause (for example the same number of attempts without feedback; the same result sentence with a different request).
-- **Pair conditions.** Same problems, same seeds, so tests are within-item.
 - **Start small.** Models that fit on one GPU, a few hundred problems. Scale only what the first results justify.
 - **Look at raw outputs early.** Read a sample of transcripts before trusting a count.
+
+**Fix the expectations before the confirmation.** The RQs, what would count as an answer and the predicted outcomes are settled at the start of the project (3.1). Before the confirmatory run, write them down precisely in a dated file (`docs/PREDICTIONS_*.md`): the endpoints, the unit of analysis, the tests and corrections, and a numbered list of contrasts with the predicted direction. Everything else is exploratory and is labelled so in the paper. Report the predictions that failed.
+
+**Make the comparison clean.**
+- **Prefer a measure that needs no judgment** where one exists: design the data so that the outcome is right or wrong by construction (for example a problem with no solution, on which any returned plan is wrong). When the outcome does need judgment, judge it carefully (1.5).
+- **Controls that separate explanations.** For each claimed cause, include the condition that removes only that cause (for example the same number of attempts without feedback; the same result sentence with a different request).
+- **Pair conditions.** Same problems, same seeds, so tests are within-item.
 
 ## 1.4 Datasets and benchmarks: realistic and measurable (Harry, 2026-11-22)
 
 A problem set built to test a hypothesis has to satisfy two principles at once, and the final one must satisfy both:
 - **Realistic.** The instances reflect problems that occur in real use (for a study of implied safety constraints: real tasks whose safety constraint nobody states). A set that exposes an effect only through an artificial construction does not support a claim about real use.
-- **Measurable.** The hypothesis can be fully tested on the set: the outcome is decided by construction or by a checked procedure (1.3), for every instance.
+- **Measurable.** The hypothesis can be fully tested on the set: the outcome is decided by construction or by a checked procedure (1.3, 1.5), for every instance.
 
 How to proceed when building one:
 - **Start with the simple, fair design.** Give every system under comparison the same information and the same fair request (for example, both are plainly asked to mind safety), so that neither is at a disadvantage the hypothesis does not predict. Before reading a gap as support for the hypothesis, ask whether one side was handicapped by the prompt or the format, and include the condition that removes that handicap.
@@ -71,13 +72,36 @@ How to proceed when building one:
 
 Who decides what a dataset must be and how it is built depends on the mode (Part 2).
 
-## 1.5 Responding to reviews
+## 1.5 Judging outputs with LLMs and people
 
-Do not implement everything a reviewer asks for. Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Decline what is irrelevant, wrong, or would turn it into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The procedure is in `references/review-triage.md`.
+Some outcomes cannot be decided by construction: whether a reasoning trace says a problem is unsolvable, whether an explanation is faithful, whether a program is readable. Such a judgment is a measurement, and is validated like one.
+- **Write the instructions first.** A rubric with the labels, a definition and an example of each, and how to handle unclear cases. The same instructions go to every judge, model or person.
+- **LLM judges.** Use one when the number of outputs makes labelling by hand or by script infeasible, and say so in the paper. Prefer a strong judge from a different model family than the models judged, keep it blind to the condition, and check it for known biases (answer position, length, its own family's outputs).
+- **Validate against people.** Sample records blind to condition, have a person label them with the same instructions, and report agreement (for example Cohen's κ) and where the judge disagrees. A judge that does not agree well enough is not used for the claim.
+- **People as judges.** Use at least two annotators on a shared sample, report agreement, and record who annotated what. Describe in the paper exactly who labelled what; an agent asks before writing any claim about the authors' own process.
+- **Report the judged measure with its uncertainty** and, where possible, alongside a measure that needs no judgment.
 
-## 1.6 Brainstorming and literature review
+## 1.6 Getting and answering reviews
 
-TODO (Harry, 2026-11-23): to be written as a separate skill. Until then: before investing heavily, check related work for the same idea and keep it in `docs/LITERATURE.md` (Part 3, 3.2).
+**Get reviews early and often** (the researcher does this, student or Harry). Do not wait for the conference: have the work reviewed at every checkpoint, design, first results and draft alike. AI reviewers are the practical choice today; **use frontier models from different companies**, since each misses different things, and give them the paper rather than your own account of it.
+
+**Do not implement everything a reviewer asks for.** Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Verify every factual claim a review makes before acting on it; reviewers misread. Decline what is irrelevant, wrong, or would turn the work into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The procedure is in `references/review-triage.md`.
+
+## 1.7 Staying organized
+
+A project lasts months, and you will forget why you did things. Keep it so that you, your advisor or an agent can pick it up at any time:
+- **One repository under git,** committed often, with run scripts, data generators and analysis code in it, so the history of what was run is recorded.
+- **A record of decisions:** each key decision with its date, who made it and why. Look there before reopening a decision.
+- **A dashboard** that shows the plan, where the project stands and the latest results, so that anyone can see the state at a glance.
+- **One file per research artifact** (literature review, datasets, terms) in a fixed place, with an index.
+- **One growing paper** rather than scattered notes: write the study up as a paper from the first results on, with missing parts marked.
+- **No number typed by hand:** every number in the paper comes from a script over the results.
+
+Part 3 (3.2, 3.4, 3.5, 3.8) says how the agent keeps each of these.
+
+## 1.8 Brainstorming and literature review
+
+TODO (Harry, 2026-11-23): to be written as a separate skill. Until then: before investing heavily, check related work for the same idea and keep it in `docs/LITERATURE.md` (3.2).
 
 # Part 2. Modes: who decides
 
@@ -85,7 +109,9 @@ Every project has a mode, recorded as one line in its own `CLAUDE.md` (for examp
 
 In Part 3, "Harry" means whoever owns the research decisions: Harry in autonomous and assisted mode, the student in educational mode.
 
-In every mode, when unsure which side something is on, do the reversible, mechanical part and ask about the part that changes a result, a definition or a claim. Every journal row says who decided ("Harry", "Harry agreed", "Claude, within the agreed scope"); it is the place to look before reopening a decision.
+The large decisions (the RQs, what would count as an answer, the predicted outcomes, the scope) are settled at start-up in every mode. Finer decisions follow the mode: **in autonomous mode Claude makes them; in assisted mode Claude proposes and Harry approves; in educational mode Claude opens a discussion with the student, who decides.** This includes the detailed predictions file (1.3), the response to a reflection note or a checkpoint review (3.5), and any change of design.
+
+In every mode, when unsure which side something is on, do the reversible, mechanical part and ask about the part that changes a result, a definition or a claim. Every journal row records who decided (3.8); it is the place to look before reopening a decision.
 
 ## Autonomous mode (3)
 
@@ -94,7 +120,7 @@ Claude decides everything except the initial brainstorming, and any brainstormin
 Decide alone, and record the choice in the journal or design file:
 - Design choices inside the agreed scope: conditions, controls, prompts and their wording, datasets and their generators, sample sizes, statistics, which runs to launch next, how to analyze.
 - Engineering: harness, caching, scripts, file layout, bug fixes, reruns.
-- Which reviewer concerns are worth addressing and how (1.5), as long as the fix stays inside the scope and budget.
+- Which reviewer concerns are worth addressing and how (1.6), as long as the fix stays inside the scope and budget.
 - Wording and structure of the paper below the level of a section rewrite.
 
 Bring to Harry before acting:
@@ -115,7 +141,7 @@ Harry decides (ask, with options and a recommendation, then act on his answer):
 - The research questions, the datasets and their versions, the criteria an instance must meet, and any definition the measurements rest on (what counts as a prune, a commitment, a readable program).
 - Which experiments to run, on which models (open and closed), at what scale and on how many GPUs.
 - Framing: the paper's claims and terms, section structure, what goes in the main text and what in the appendix, which figures exist.
-- Whether to rebuild data or rerun after a problem is found.
+- Whether to rebuild data or rerun after a problem is found, and any change of design.
 - Everything on the autonomous ask-first list above.
 
 Claude decides and does without asking, and records it:
@@ -142,15 +168,15 @@ Machine rules (GPUs, disk, git, long jobs) are in the machine's `CLAUDE.md`. Eve
 
 Settle these with Harry before running anything, because each is expensive to change later:
 - **Research questions and scope:** which RQs are in and which are out. Write down what he excludes; reviewers will later ask for exactly those things, and the record lets you decline them.
-- **What "done" means:** for each RQ, what kind of answer would count, under which range of conditions it must hold (models, datasets, domains, prompt wordings), and which researchers would find it interesting (1.2).
-- **Models and budget:** which models, how many GPUs, and whether any paid API may be used (and up to what amount).
+- **What "done" means:** for each RQ, what kind of answer would count, the predicted outcome, under which range of conditions it must hold (models, datasets, domains, prompt wordings), and which researchers or practitioners would find it interesting, by name (1.2).
+- **Models and budget:** which models (by default three state-of-the-art open models and one frontier closed model, 1.2), how many GPUs, and how much may be spent on paid APIs.
 - **Target:** venue and length.
 - **Repository and remote:** `git init`, ask for the remote, commit and push as work progresses.
 - **Mode** (Part 2). In autonomous mode, reflect on the design and run critical reviewers periodically; in assisted and educational mode, offer them at milestones. In every mode, keep the dashboard and journal (3.8).
 
 Then create:
-- `docs/DESIGN.md`: questions, conditions, measures, problem sets, what would count as an answer, and who would find it interesting.
-- `docs/TASKS.md` with two sections, "Autonomous" and "Needs Harry". Keep everything in the first section moving without being asked, and end each report with what needs him or "nothing needs you".
+- `docs/DESIGN.md`: questions, predicted outcomes, conditions, measures, problem sets, what would count as an answer, and who would find it interesting.
+- `docs/TASKS.md` with two sections, "Claude's queue" and "Needs Harry". Keep everything in the first section moving without being asked, and end each report with what needs him or "nothing needs you".
 - The project's own `CLAUDE.md`: the mode line, how to activate the environment, serve a model, run, score, and where things are. Update its status paragraph at every milestone; it is what a later session resumes from.
 - The project dashboard, with its roadmap and journal (3.8), and the folder layout for research artifacts (3.2). Give Harry the dashboard link in the first report.
 
@@ -178,16 +204,15 @@ Everything the study builds besides code and results (the literature review, the
 - **No number is typed by hand.** A script over the run files writes a number file (JSON); a second script turns it into LaTeX macros and table bodies; the build script calls both. The paper, the dashboard and any summary read the same number files, so they cannot disagree.
 - State a count as "k of n". For small counts give the interval a reader should keep in mind once, not on every number.
 - When a claim is made in conversation, check it against the script output first. A count from a quick search over whole records has been wrong before; correct it openly when that happens.
-- **Labels from a language model** (for example "did the model say the problem is unsolvable?") need a human check: sample records blind to condition, have a person label them with the same instructions, report agreement, and describe in the paper exactly who labelled what. Ask Harry before writing any claim about the authors' own process.
+- Any label from a language model is validated against people before it supports a claim (1.5). A person must do the human labelling; ask Harry who.
 
-## 3.5 Reflection and internal review
+## 3.5 Reflection, internal review and the growing paper
 
-In autonomous mode do both without being asked; in assisted and educational mode offer them and run them when Harry agrees or a submission is near. Do them at natural milestones (design drafted, first results, confirmation results, paper drafted):
-- **Reflection note** (`docs/REFLECTION_<date>.md`): what the study now shows, whether the design answered the questions (1.2), which peripheral questions are open, what a strong paper would still need, and what to change. Act on it.
-- **Critical-reviewer subagent:** give a fresh agent the design, results or paper (not your conclusions) and ask for weaknesses ranked by severity. Save the review (`docs/reviews/REVIEW_<n>_<stage>.md`) and a response that says what was fixed and what was declined, with reasons.
+In autonomous mode do these without being asked; in assisted and educational mode offer them and run them when Harry agrees or a submission is near. Do them at natural milestones (design drafted, a pilot or exploration round finished, first results, confirmation results, paper drafted):
+- **Growing paper** (Harry, 2026-11-20 and 2026-11-22). From the first results on, the project keeps one LaTeX paper (`paper/main.tex`, built to `paper/main.pdf`) that grows with the study, rather than separate status write-ups. Length does not matter, missing parts are marked as missing, and numbers come from the number files. It is rebuilt at every checkpoint, not after every research action, and **whenever you hand over to Harry for a decision, a current PDF is sent with the question**: it gives him all the context he needs to decide (the design, what was run, the results so far, and the open question with its options) without reading the conversation or the repo. If the PDF is older than the facts the decision turns on, rebuild it first. Writing the paper early shows which claim the results support and which experiment is missing; a results table alone does not.
+- **Checkpoint review.** At each checkpoint, give the growing paper, and nothing of your own conclusions, to an independent reviewer subagent with two jobs: (1) find the flaws in the design and the claims, ranked by severity; (2) propose experiments that would answer the research question better than the current ones, including ones that replace the current design. Save the paper version and the review (`docs/reviews/REVIEW_<n>_checkpoint.md`) and write the response (adopted / declined, with reasons). Changing the design in response follows the mode (Part 2): in autonomous mode change it before spending more compute; in the other modes propose the change. Do this before the confirmatory run in particular, because the design cannot change after it.
+- **Reflection note** (`docs/REFLECTION_<date>.md`): what the study now shows, whether the design answered the questions (1.2), which peripheral questions are open, what a strong paper would still need, and what to change. What to change follows the mode, as above.
 - Check related work for the same idea before investing heavily (`docs/RELATED_CHECK.md`), and again before submission.
-- **Growing paper** (Harry, 2026-11-22): from the first results on, the project keeps one LaTeX paper (`paper/main.tex`, built to `paper/main.pdf`) that grows with the study, rather than separate status write-ups. It is rebuilt at checkpoints, not after every research action. The rule of thumb: **whenever you hand over to Harry for a decision, a current PDF exists and is sent with the question**, and it gives him all the context he needs to decide (the design, what was run, the results so far, and the open question with its options), without reading the conversation or the repo. If the PDF is older than the facts the decision turns on, rebuild it first. Parts not yet written are marked as missing.
-- **Checkpoint paper** (Harry, 2026-11-20): at every small checkpoint (a pilot or exploration round finished, a design change, a new set of results), not only at the end, write what you have as a paper. Length does not matter and missing parts are marked as missing; numbers come from the number files as always. Then give that paper, and nothing of your own conclusions, to an independent reviewer subagent with two jobs: (1) find the flaws in the design and the claims, ranked by severity; (2) propose experiments that would answer the research question better than the current ones, including ones that replace the current design. Save the paper version and the review (`docs/reviews/REVIEW_<n>_checkpoint.md`), write the response (adopted / declined, with reasons), and change the design before spending more compute. Do this before the confirmatory run in particular, because the design cannot change after it. Writing the paper early shows which claim the results support and which experiment is missing; a results table alone does not.
 
 ## 3.6 Working loop in assisted mode
 
@@ -202,7 +227,7 @@ Bring these to him at once, with evidence and options, and do only the reversibl
 
 ## 3.7 External review rounds
 
-When Harry pastes reviews of a draft, follow `references/review-triage.md` and the principle in 1.5: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell Harry what you adopt and what you decline. In autonomous mode, apply text fixes and runs that stay inside the agreed scope and budget and bring him anything on the ask-first list. In assisted mode, present the sorted list with a recommendation for each item and apply what he picks.
+When Harry pastes reviews of a draft, follow `references/review-triage.md` and the principle in 1.6: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell Harry what you adopt and what you decline. In autonomous mode, apply text fixes and runs that stay inside the agreed scope and budget and bring him anything on the ask-first list. In assisted mode, present the sorted list with a recommendation for each item and apply what he picks.
 
 ## 3.8 Keeping Harry informed
 
@@ -210,7 +235,7 @@ When Harry pastes reviews of a draft, follow `references/review-triage.md` and t
 - After every change to the paper source, rebuild and send the PDF.
 - **Keep a project dashboard (Harry, 2026-11-22).** Every project has one, created at start-up as a private claude.ai Dashboard artifact; its link goes in the project `CLAUDE.md`. Its purpose is that Harry can open it at any time, unprompted, and understand how the project is going from the dashboard alone: be reminded of the plan, see where it stands, and look up why something was decided. (The paper is for decisions he is asked to make; the dashboard is for checking in.) Example: the prose-solver dial dashboard (https://claude.ai/artifact/86HUpEonX9gUhN64E56HFB), whose data lives in that repo's `dashboard/data/`. It has at least:
   - **Roadmap:** the plan as a hierarchy of goals and tasks, each with a status (done, in progress, next, blocked on Harry) and a one-line note pointing to the file or result.
-  - **Journal:** one row per key decision, per intervention by Harry (anything he decided, corrected, approved or declined, attributed to him), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, what was decided and why, and where it shows (files, commits, tags). Newest first. This is the record to consult before reopening a past decision.
+  - **Journal:** one row per key decision, per intervention by Harry (anything he decided, corrected, approved or declined), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, **who decided** (a `by` field: "Harry", "Harry agreed", "Claude", or the student's name), what was decided and why, and where it shows (files, commits, tags). Newest first. The dashboard can then show Harry's interventions at a glance. This is the record to consult before reopening a past decision.
   - **Status:** running jobs and GPUs while experiments run, the headline results from the number files, and the latest paper build (date, page count, commit) with a button to open its PDF.
   - **Research artifacts:** the literature table and the dataset summary with examples (3.2).
 - **Keep it current.** The dashboard's data files are kept in the repo (`dashboard/data/*.json`) and are the source; the artifact is refreshed from them. Every change in the project's status (a task finished or started, a decision, an intervention by Harry, a run launched or finished, a paper build, a review) updates the roadmap or journal in the same step, not in a batch later. Results come from the paper's number files. State plainly what you could not verify (for example a page you cannot see rendered).
@@ -219,7 +244,7 @@ When Harry pastes reviews of a draft, follow `references/review-triage.md` and t
 ## 3.9 Wrap-up
 
 When Harry says to get everything ready:
-- Check the project against 1.1 and 1.2: each RQ answered, under the agreed range of conditions, with quantitative and qualitative evidence, strengths and limits both shown.
+- Check the project against 1.1 and 1.2: each RQ answered, under the agreed range of conditions, with quantitative and qualitative evidence, strengths and limits both shown, peripheral questions analyzed.
 - The paper's "Before submission" steps in the `paper-writing` skill (appendix sweep, checklist, licenses and compute, anonymity).
 - An anonymized code-and-data archive built by a script that replaces identifying paths and names and fails if any identifying string remains. Rebuild it right before submission, not earlier.
 - A `submission/` folder with the PDF, the completed checklist and the archives; list what Harry still has to decide.
