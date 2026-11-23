@@ -85,7 +85,7 @@ Some outcomes cannot be decided by construction: whether a reasoning trace says 
 
 **Get reviews early and often** (the user does this, not the agent). Do not wait for the conference: have the work reviewed at every checkpoint, design, first results and draft alike. AI reviewers are the practical choice today; **use frontier models from different companies**, since each misses different things, and give them the paper rather than your own account of it.
 
-**Do not implement everything a reviewer asks for.** Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Verify every factual claim a review makes before acting on it; reviewers misread. Decline what is irrelevant, wrong, or would turn the work into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The procedure is in `references/review-triage.md`.
+**Do not implement everything a reviewer asks for.** Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Verify every factual claim a review makes before acting on it; reviewers misread. Decline what is irrelevant, wrong, or would turn the work into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The agent's procedure is in 3.7.
 
 ## 1.7 Staying organized
 
@@ -233,7 +233,20 @@ Bring these to the user at once, with evidence and options, and do only the reve
 
 ## 3.7 External review rounds
 
-When the user pastes reviews of a draft, follow `references/review-triage.md` and the principle in 1.6: save each review verbatim, verify its factual claims, sort every weakness into fix in text / cheap new run / out of scope / wrong, write the triage down with reasons, and tell the user what you adopt and what you decline. In autonomous mode, apply text fixes and runs that stay inside the agreed scope and budget and bring the user anything on the ask-first list. In assisted mode, present the sorted list with a recommendation for each item and apply what they pick. In educational mode, the student triages, with Claude checking the reviews' factual claims and asking for the student's reasons.
+When the user pastes one or more reviews of a draft (from people or AI reviewers), follow the principle in 1.6 and these steps.
+
+1. **Record.** Save each review verbatim under `docs/reviews/external/` with the round, the reviewer (model or person, as the user names them) and the draft it read; if the draft is not stated, infer it from the timing and say that it is inferred. Keep the PDF of every reviewed draft recoverable (`git show <commit>:paper/main.pdf`). If the project tracks reviews (a table or the dashboard), add a row: draft, reviewer, verdict, stated score, and whether the review was written at the time or retroactively; map verdicts in words to the score scale by one fixed rule and state it. If a review is identical to an earlier one or clearly describes a different draft, hold it back and tell the user instead of recording it.
+2. **Verify.** Check every factual claim a review makes about the paper (a typo, a missing number, a failed prediction) against the source before acting. Say which claims were wrong.
+3. **Sort each weakness** into:
+   - **fix in text:** a real gap in explanation, a missing caveat or citation, an unclear caption;
+   - **cheap new run:** an experiment that directly answers the concern, fits the existing harness and budget, and will be reported whichever way it comes out;
+   - **out of scope:** it would change the study (a new research question, a new domain, a much larger model set), or the user excluded it at the start;
+   - **wrong or already addressed:** point to where the paper handles it, and consider whether the reader missed it because it is buried.
+
+   Weigh by how much an accept decision would turn on it, not by how long the reviewer wrote about it. A concern raised independently by two reviewers moves up.
+4. **Write the triage** in `docs/reviews/TRIAGE_external_<n>.md`: which reviews, what the user decided, then "Adopted" (each with what was done and where) and "Declined" (each with the reason). This file is what lets a later round be answered consistently.
+5. **Decide, report, apply.** Give the user a short lettered list: each change, its cost (runs, GPU hours, API money, lines in the paper), and whether you adopt or decline it, with the reason in a phrase. Then by mode: in autonomous mode, apply the adopted items that stay inside the agreed scope and budget and bring the user anything on the ask-first list; in assisted mode, apply what the user picks; in educational mode, the student triages and decides, with Claude checking the reviews' factual claims and asking for the student's reasons. An instruction on how to handle a round ("apply a and b", "no more closed-model runs") stands for later rounds too; record it in the triage file. New runs are exploratory unless they were predicted in advance, and the paper says so. After applying, rebuild, check the page limit, send the PDF, and update the triage file with the results.
+6. **Across rounds,** track the score per reviewer and draft so the trend is visible, marking retroactive reviews of old drafts. When scores stop moving, the remaining weaknesses are usually framing, not evidence: run the devil's-advocate test from `paper-writing` on the abstract and introduction before adding experiments.
 
 ## 3.8 Keeping the user informed
 
