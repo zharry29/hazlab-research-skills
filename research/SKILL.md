@@ -5,24 +5,24 @@ description: How to do empirical NLP research that gets published, and how to ru
 
 # Research: what to aim for, and how to run a project
 
-This skill is read by two audiences. **Part 1** is for everyone, students and agents alike: what a publishable result is, when a project is done, and how to design, judge, review and organize a study so that its results can be trusted. **Part 2** says who makes which decisions in each mode. **Part 3** is the operating procedure for the agent only (a student's agent may use it too). How to write the paper is in the `paper-writing` skill.
-
-The procedure took a one-page proposal to a full, reviewed paper with little steering (autonomous mode), and ran the prose-solver dial project, where Harry made most research decisions and Claude executed, checked and proposed (assisted mode).
+This skill is read by two audiences. **Part 1** is for everyone, students and agents alike: what a publishable result is, when a project is done, and how to design, judge, review and organize a study so that its results can be trusted. **Part 2** says who makes which decisions in each mode. **Part 3** is the operating procedure for the agent only (a student's agent may use it too). How to write the paper is in the `paper-writing` skill; how to find ideas and survey the literature is in the `ideation-and-literature` skill.
 
 # Part 1. Doing research (for students and agents)
 
 ## 1.1 What a publishable paper is (Harry's guide, December 2025)
 
-Most of science is communication; only a small part is innovation. You will most likely not think of an idea that is both meaningfully novel and generally useful, and that is fine: trying is fun, and science is mainly about documenting and sharing the *details* around an idea, not the idea itself. Publication, gatekept by reviewers and area chairs, is how that is done.
+Most of science is communication; only a small part is innovation. A brand-new idea that is also generally useful is rare, and that is fine: trying is fun, and science is mainly about documenting and sharing the *details* around an idea, not the idea itself. Publication, gatekept by reviewers and area chairs, is how that is done.
 
-NLP is an engineering science. A meaningful, typical publication minimally provides an **empirical proof of the limit of a method**. Each part of that phrase maps onto how a project is run (1.2):
+**What novelty means.** A paper must be novel in what it establishes: a question answered that had not been answered, under conditions not studied before, with evidence no one had. That kind of novelty is required, and it is far more available than it looks. What need not be new is the topic or the method. The common mistake is to find that a paper already "studied unsolvability" and conclude that nothing is left, because anything more would not be groundbreaking. Instead, examine how thoroughly that problem was studied: which models, datasets, domains and prompt wordings it covered; which questions it answered and which it left open; whether its findings would hold outside its setting; which peripheral questions (1.2) nobody asked. A topic that has been touched is rarely a topic that has been exhausted. The reverse check matters as much: if the same question has already been answered thoroughly under the same conditions, repeating it adds nothing.
+
+NLP is an empirical science. A meaningful, typical publication minimally provides an **empirical proof of the limit of a method**. Each part of that phrase maps onto how a project is run (1.2):
 - **Empirical proof → the finding that answers a research question.** Benchmark results, positive or negative, are imperative; arguments, even theoretical proofs, matter much less. Talk with numbers, not words, in the analysis too. A paper with inconsistent results or a limited evaluation (few domains, datasets, models or metrics) leaves the reader unconvinced.
 - **Limit → the conditions.** Every method works in some cases and not in others, to different extents. The paper answers *when* and *how much*, clearly and systematically, and shows both strengths and weaknesses: a paper that shows only strengths leaves the reader asking where the limit is, and one that shows only weaknesses leaves them asking what the use is.
-- **Method → the subject of study.** Any method, as long as it has not been studied the way you study it. It need not be novel, and usually cannot be: a method usually works because the alternatives have been tried and failed. It can be A', A+B or A&B. How fancy or hard to think of a method is does not count in its favor, and often counts against it.
+- **Method → the subject of study.** Any method, as long as it has not been studied the way you study it. The method itself need not be new, and often cannot be: a method usually works because the alternatives have been tried and failed. It can be A', A+B or A&B. How fancy or hard to think of a method is does not count in its favor, and often counts against it.
 
 We discourage research whose contribution is a variant of a method with an x% gain on a known benchmark and nothing else of significance.
 
-Set empirical proof as the goal before the project starts, track it, and confirm it before submitting. Beyond this minimum, a good paper has a plus or two: a trendy task, a clean formulation, a novel method, an insightful message. In sum, **a paper is published when it is thorough, not when it is novel.**
+Set empirical proof as the goal before the project starts, track it, and confirm it before submitting. Beyond this minimum, a good paper has a plus or two: a trendy task, a clean formulation, a novel method, an insightful message. In sum, **a paper is published when it is thorough**: its novelty lies in what it establishes, not in how new its idea sounds.
 
 ## 1.2 A project is done when its research questions are answered (Harry, 2026-11-23)
 
@@ -98,10 +98,6 @@ A project lasts months, and you will forget why you did things. Keep it so that 
 - **No number typed by hand:** every number in the paper comes from a script over the results.
 
 Part 3 (3.2, 3.4, 3.5, 3.8) says how the agent keeps each of these.
-
-## 1.8 Brainstorming and literature review
-
-TODO (Harry, 2026-11-23): to be written as a separate skill. Until then: before investing heavily, check related work for the same idea and keep it in `docs/LITERATURE.md` (3.2).
 
 # Part 2. Modes: who decides
 
