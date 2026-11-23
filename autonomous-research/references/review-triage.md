@@ -27,6 +27,7 @@ The test for adopting is whether the change makes the paper stronger for the cla
 ## 5. Decide, report, apply
 - Give Harry a short lettered list: each change, its cost (runs, GPU hours, API money, lines in the paper) and whether you are adopting or declining it, with the reason in a phrase.
 - Apply the adopted items that stay inside the agreed scope and budget. Wait for his answer on anything that costs money, needs more GPUs, changes the scope, or cuts content (the ask-first list in SKILL.md).
+- In assisted mode (see Mode in SKILL.md), the list is a recommendation: apply only the items Harry picks.
 - If he says how he wants a round handled ("apply a and b", "no more closed-model runs"), that instruction stands for later rounds too; record it in the triage file.
 - New runs are added as exploratory unless they were predicted in advance, and the paper says so.
 - After applying, rebuild, check the page limit, send the PDF, and update the triage file with the results.
