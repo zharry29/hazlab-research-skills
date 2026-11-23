@@ -119,6 +119,7 @@ No rules yet.
 - Define any everyday word used in a special sense ("prose" for a model's natural-language reasoning) at first use.
 
 ## Setup and methods
+- Present settings in unison, as the design, even if the research decided them one after another. Don't call a setting "second", "additional" or "follow-up" ("the second language") unless the order itself matters. Say, for example, that each dataset is posed in two formal languages; where the difference matters, group them by a property that holds (declarative vs. imperative), never by the order they were added.
 - State design choices up front, with their motivation (for example, what makes a formal language suitable for a task). Don't present a design choice as a confound or an apology, and don't introduce distinctions the study doesn't use (for example a "first" and "second" language).
 - Use the field's word for each object and keep it apart from the others: a "solution" is what satisfies the problem (an optimal solution, part of the solution); an "answer" is what a model or solver returns in a run.
 - Write a dataset's name the same way every time it is the referent, in the font and casing it was introduced with.
@@ -135,6 +136,8 @@ No rules yet.
 
 ## Results
 - Discuss every part of the paper's framework or ontology in the results, not only the headline parts.
+- Each finding paragraph opens with one sentence that states the finding and closes with one sentence of take-home message: what the finding means and whether the behavior is desirable (for example, by default models are largely unable to help the solver with the blowup of the search space, which is undesirable). Lead with overall performance before the finer findings that explain it.
+- Name the categories of the design (for example core, bulk, decoy) or the dataset's own objects (key, cart), not both in the same discussion.
 - Open the results with what the reader needs and nothing else. Don't use a split or subset name that was not defined earlier ("the test sets", "the decoy-binding set"); either define it in the setup or leave it out.
 - Every noun in the results must have been introduced: a tool ("the checker") is named where it is first described; a quantity is named in full ("the percentage of readable programs", not "the share").
 - A finding's heading must be understood on its own. Prefer the intuitive wording even when it is slightly less exact ("the obvious prune" over "the prune the task shows"), and state the exact version in the text.
