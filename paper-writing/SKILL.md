@@ -28,7 +28,7 @@ description: How to write a research paper that gets its findings across, for Ha
 - **The doubter**, like a lawyer, questions every claim. Convince them with strong evidence and tight logic: the right controls, enough conditions, numbers for every claim, no step left implicit.
 - **The cynic** is bored by everything and asks "so what?" Convince them with intellectual curiosity (a result they would not have predicted) or with harm (if X is not done, Y is harmed).
 
-When a finding sounds obvious, or like the system simply did what it was told, the fix is usually framing, not more experiments. Then get real reviews early and often (`research` skill, 1.6).
+When a finding sounds obvious, or like the system simply did what it was told, the fix is usually framing, not more experiments. Then get real reviews early and often (`research` skill, 1.7).
 
 # Part 2. Detailed rules (for the agent; students are welcome to read them)
 

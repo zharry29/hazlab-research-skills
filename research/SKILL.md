@@ -81,13 +81,28 @@ Some outcomes cannot be decided by construction: whether a reasoning trace says 
 - **People as judges.** Use at least two annotators on a shared sample, report agreement, and record who annotated what. Describe in the paper exactly who labelled what; an agent asks before writing any claim about the authors' own process.
 - **Report the judged measure with its uncertainty** and, where possible, alongside a measure that needs no judgment.
 
-## 1.6 Getting and answering reviews
+## 1.6 Trusting the code without reading all of it (Harry, 2026-11-24)
+
+Agents now write most research code, and neither the student nor the advisor reads it line by line. Industry is moving the same way: engineers own the intent and the design, AI reviewers read the code, automated checks gate it, and people step in on the risky parts. But the evidence that AI review catches what people catch is weak, and research code fails differently: a bug in a product usually shows up as a crash or a complaint, while a bug in research code usually produces a plausible number that ends up in the paper (data leaking between splits, a scorer that counts the wrong thing, an error silently replaced by a default). So take industry's structure, and put the human checks on the measurement rather than on the code:
+- **You own the specification.** Before an experiment is coded, write down what the model is given, what is varied, what is measured and exactly how a reply is scored. This is the intent the code is checked against, and it is a research decision (Part 2).
+- **AI reviews every change,** in a fresh context, ideally a model from another company than the one that wrote the code, and is told to look for research bugs rather than style: data leaking between splits; conditions that are not actually paired; wrong seeds; exceptions swallowed or replaced by defaults; cache keys that merge different conditions; answers, local paths or other leaks in prompts; a scorer that disagrees with the specification.
+- **Verify the measurement, not the code.** These checks catch what reading would miss:
+  - **Known-answer runs:** an oracle that should score 100%, a trivial baseline that should score near 0, and planted errors the scorer must catch.
+  - **Raw outputs:** read the actual prompt sent and the model's reply for a sample of instances in every condition (1.3).
+  - **Invariants in code:** every instance scored exactly once, counts that add up, no empty or missing scores; the run fails when one breaks.
+  - **A published number:** where a baseline from earlier work exists, reproduce its result before trusting the harness.
+- **Read the few files where a bug changes the claim:** the scorer or checker, the data generator and splits, and the prompt construction. They are usually short. You should be able to explain the scorer line by line.
+- **A surprising result is a bug until shown otherwise.** Before a large or unexpected effect is written up, rerun the known-answer checks and read the transcripts behind the number.
+
+The advisor works the same way with a student's code: rather than reading it, they ask of each headline result which known-answer checks passed, to see three raw transcripts behind it, and who or what reviewed the scorer against which specification.
+
+## 1.7 Getting and answering reviews
 
 **Get reviews early and often** (the user does this, not the agent). Do not wait for the conference: have the work reviewed at every checkpoint, design, first results and draft alike. AI reviewers are the practical choice today; **use frontier models from different companies**, since each misses different things, and give them the paper rather than your own account of it.
 
 **Do not implement everything a reviewer asks for.** Judge each weakness by one question: does addressing it make the paper stronger for the claim it makes? Verify every factual claim a review makes before acting on it; reviewers misread. Decline what is irrelevant, wrong, or would turn the work into a different or larger paper; a caveat in Limitations is often the right answer to a reasonable request of that kind. A paper that answers every comment grows longer and vaguer; a paper that answers the right three gets accepted. The agent's procedure is in 3.7.
 
-## 1.7 Staying organized
+## 1.8 Staying organized
 
 A project lasts months, and you will forget why you did things. Keep it so that you, your advisor or an agent can pick it up at any time:
 - **One repository under git,** committed often, with run scripts, data generators and analysis code in it, so the history of what was run is recorded.
@@ -123,7 +138,7 @@ Claude decides everything except the initial brainstorming, and any brainstormin
 Decide alone, and record the choice in the journal or design file:
 - Design choices inside the agreed scope: conditions, controls, prompts and their wording, datasets and their generators, sample sizes, statistics, which runs to launch next, how to analyze.
 - Engineering: harness, caching, scripts, file layout, bug fixes, reruns.
-- Which reviewer concerns are worth addressing and how (1.6), as long as the fix stays inside the scope and budget.
+- Which reviewer concerns are worth addressing and how (1.7), as long as the fix stays inside the scope and budget.
 - Wording and structure of the paper below the level of a section rewrite.
 
 Bring to the user before acting (the ask-first list):
@@ -164,6 +179,7 @@ For students, whose goal is to learn research, not only to finish a paper. A stu
 - **Push back, and keep the student deciding.** When a choice goes against Part 1 (a single model, a question nobody would find surprising, a comparison that handicaps one side), say so plainly, with the reason and the section, and say what would fix it. The student has the final say: once they have heard the objection, carry out their decision and record both in the journal. Guard just as much against the opposite failure, a student who approves whatever Claude proposes, which is Claude deciding under another name. So do not put a single recommended option up for a yes: lay out the considerations and ask the student to choose and say why. If the student accepts proposals without giving reasons, ask them to explain the choice in their own words before acting on it.
 - **The paper.** Claude may draft the paper (many students have written papers before), but the student must be able to stand by every sentence in it. After each draft, ask the student to read it and confirm or change each claim, and to say whether they could defend it to a reviewer. Leave phrasing decisions to the student: for the sentences that carry the paper (the gap, the claims, the take-home message), offer alternatives and let them choose, rather than settling the wording.
 - **Claude codes, runs, checks and explains** what it did, so the student can follow and reproduce it.
+- **The student understands the code they do not read (1.6).** The student writes the specification, and designs the known-answer checks (which oracle, which baseline, which planted errors), because choosing what would expose a bug is the skill to learn; Claude implements them. At each milestone Claude walks the student through the pipeline's design: how the data flows, where each condition branches, what is cached. The student reads the scorer and can explain it line by line; Claude asks them to before the first results are reported.
 - **The advisor can follow along.** The dashboard (3.8) is shared with the advisor, and the journal records whether each decision was the student's, the advisor's, or a suggestion of Claude's that the student adopted.
 
 # Part 3. Operating procedure (for the agent)
@@ -204,6 +220,7 @@ Everything the study builds besides code and results (the literature review, the
 - Keep run scripts (`scripts/run_*.sh`) in the repo, one per batch of runs, so the history of what was run is in git.
 - **Paid APIs:** keep a spend ledger and a hard cap in code, tell the user the running total, and stop when they say no more.
 - Check what reaches the model: prompts must not carry local paths, usernames or anything else from the machine.
+- **Checking the code (1.6).** Write the measurement specification into `docs/DESIGN.md` before coding an experiment. Have every change to the scorer, the data generation and splits, or the prompt construction reviewed by a reviewer subagent in a fresh context, given the specification and the diff but not your account of it, and told to hunt the research bug classes in 1.6; fix or answer each finding. A reviewer from another company (for example via its CLI or API) costs money and follows the ask-first rules. Keep the known-answer checks and invariants as a script (`scripts/check_*.py` or tests) that runs before any result is reported and again after any change to those files; a failing check blocks the result. Record each check and review in the journal.
 
 ## 3.4 From results to numbers
 
@@ -233,7 +250,7 @@ Bring these to the user at once, with evidence and options, and do only the reve
 
 ## 3.7 External review rounds
 
-When the user pastes one or more reviews of a draft (from people or AI reviewers), follow the principle in 1.6 and these steps.
+When the user pastes one or more reviews of a draft (from people or AI reviewers), follow the principle in 1.7 and these steps.
 
 1. **Record.** Save each review verbatim under `docs/reviews/external/` with the round, the reviewer (model or person, as the user names them) and the draft it read; if the draft is not stated, infer it from the timing and say that it is inferred. Keep the PDF of every reviewed draft recoverable (`git show <commit>:paper/main.pdf`). If the project tracks reviews (a table or the dashboard), add a row: draft, reviewer, verdict, stated score, and whether the review was written at the time or retroactively; map verdicts in words to the score scale by one fixed rule and state it. If a review is identical to an earlier one or clearly describes a different draft, hold it back and tell the user instead of recording it.
 2. **Verify.** Check every factual claim a review makes about the paper (a typo, a missing number, a failed prediction) against the source before acting. Say which claims were wrong.
@@ -255,7 +272,7 @@ When the user pastes one or more reviews of a draft (from people or AI reviewers
 - **Keep a project dashboard (Harry, 2026-11-22).** Every project has one, created at start-up as a private claude.ai Dashboard artifact; its link goes in the project `CLAUDE.md`. Its purpose is that the user (and the advisor) can open it at any time, unprompted, and understand how the project is going from the dashboard alone: be reminded of the plan, see where it stands, and look up why something was decided. (The paper is for decisions the user is asked to make; the dashboard is for checking in.) Example: the prose-solver dial dashboard (https://claude.ai/artifact/86HUpEonX9gUhN64E56HFB), whose data lives in that repo's `dashboard/data/`. It has at least:
   - **Roadmap:** the plan as a hierarchy of goals and tasks, each with a status (done, in progress, next, blocked on the user) and a one-line note pointing to the file or result.
   - **Journal:** one row per key decision, per intervention by the user or the advisor (anything they decided, corrected, approved or declined), per finished piece of work, per PDF sent and per review received. Each row has the date, kind, area, **who decided** (a `by` field: the user's name, "<user> agreed", the advisor's name, or "Claude"), what was decided and why, and where it shows (files, commits, tags). Newest first. The dashboard can then show the user's interventions at a glance. This is the record to consult before reopening a past decision.
-  - **Status:** running jobs and GPUs while experiments run, the headline results from the number files, and the latest paper build (date, page count, commit) with a button to open its PDF.
+  - **Status:** running jobs and GPUs while experiments run, the headline results from the number files (each with whether its known-answer checks passed and when the scorer was last reviewed, 1.6), and the latest paper build (date, page count, commit) with a button to open its PDF.
   - **Research artifacts:** the literature table and the dataset summary with examples (3.2).
 - **Keep it current.** The dashboard's data files are kept in the repo (`dashboard/data/*.json`) and are the source; the artifact is refreshed from them. Every change in the project's status (a task finished or started, a decision, an intervention by the user, a run launched or finished, a paper build, a review) updates the roadmap or journal in the same step, not in a batch later. Results come from the paper's number files. State plainly what you could not verify (for example a page you cannot see rendered).
 - Disclose problems you find in your own earlier work (a wrong number, something that leaked into prompts) as soon as you find them, with what was affected and what you did.
