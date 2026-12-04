@@ -52,6 +52,10 @@ Apply these rules whenever you write or revise a paper. They hold in every proje
 - **State an effect in plain words,** with its direction and its object ("makes two of the three models weaken more often"), never by reference ("moves the weakening in that direction").
 - **Claim exactly what was measured.** Scope a general statement to what is true ("when a problem is large enough", not "on realistic problems"). A number must be for exactly the thing the sentence names: the share of weakened formalizations is not the share of false solutions that users receive. Write "only" or "none" after checking every alternative in the paper, the appendix included.
 - **Present a remedy so that it does not read as obvious** ("when the model may answer 'no solution', it does"). Name the other remedies that were tested and did not prevent the failure, and say who is at risk without it.
+- **State the promise, then the gap as its plain contrast (Harry, 2026-12-04).** When an approach is adopted because it is supposed to be better (formalizers promise inspectable, guaranteed plans), say so in the first sentences, give the gap in one short sentence ("existing safety evaluations only test direct planners, not formalizers"), and if the study finds the opposite of the promise, say that plainly in the abstract, the introduction and the conclusion, in scientific language.
+- **Leave out what the finding implies.** Don't narrate the procedure when the result sentence already implies it ("each model is run in both roles and every plan is judged" before "every model returns a safe plan less often as formalizer than as direct planner"), and drop precision the message does not need ("two of them on most tasks").
+- **Every noun in a finding needs a referent the abstract has given.** "When the text states the requirement as a rule, the formalizers keep it" leaves the reader asking which requirement, what rule, keep what. Say the concrete thing ("when the description says explicitly which action is unsafe in which situation").
+- **Say what is at stake in the setup.** Not "the text describes a person nearby" but "a nearby person can be harmed"; an entity is in the design for a reason, and the sentence gives it.
 - **End on the take-home message,** consistent with every finding above it. Prefer a warning that the data fully supports to a recommendation that depends on caveats, and say who is harmed and how. If that sentence would repeat a finding, fold the consequence into the finding's own sentence and end on the last finding. No explanatory tail, no list of things that made no difference, and no generalization beyond what was run.
 
 ## Introduction
@@ -84,6 +88,15 @@ The closing paragraph (key findings; Harry's preferred form, 2026-11-21): one pa
 - If the contribution includes a dataset or benchmark, say what makes it hard, with exact numbers.
 - Close with the one-sentence take-home message, the same one as in the abstract, in the paper's defined terms ("unfaithful"), not a paraphrase of its consequences.
 
+Lessons from Harry's reading of a draft (2026-12-04):
+- Paragraph 2 can start from the concern itself ("Safety is a central concern when language models plan for robots"), cite the work on it, say here that the requirements are often implicit, and then say what the concern means for the system under study in natural words ("a formalization is safe if it encodes the safety requirements as constraints, so that none of its plans causes harm"), using the paper's actual definition.
+- Say plainly what is evaluated against what ("we evaluate formalizers under implicit safety requirements against direct planners"), never by position in an enumeration ("this fourth combination").
+- Paragraph 3 gives the core design only. Leave out the list of variations when the findings introduce them, and when a finding first names a condition, give a one-phrase example in line ("a general reminder in the request, 'the plan must be safe'"). If the design removes the thing at risk in a control (nobody is present), say what that means (no harm is possible) where it is mentioned.
+- Anything hidden or formal that the text mentions (a formal definition of harm) is shown in Figure 1, so the reader can picture it.
+- Introduce the models with a preface ("We consider four open-weight models, ..., and one frontier model, ...").
+- Bold each headline finding. The discussion after a headline is one or two sentences, with numbers only when they are intuitive without context ("four tasks in five", "none"); group-by-group detail belongs in the results.
+- No reference to later figures or tables (Figure 1 only), and no procedural remarks ("every prediction fixed before the held-out run held"): the abstract and the introduction are self-contained.
+
 Devil's-advocate test: when the abstract and introduction are drafted, read them as a critical reviewer who has seen nothing else and ask whether the findings sound obvious, or whether the system is simply doing what it was told. If so, the fix is usually framing, not new experiments: lead with the results a reader would not predict, and make the system design (not the model's character) the subject. Afterwards, bring the Results headings and the Conclusion in line with the findings as now stated.
 
 Detailed comparison with prior work and most citations belong in Related Work, not in the introduction.
@@ -98,6 +111,8 @@ Detailed comparison with prior work and most citations belong in Related Work, n
 - No colloquial or conversational phrasing ("would decide some things first", "comes close", "buys", "pays off", "barely moves"). Be succinct and direct.
 - Avoid the "X is Y, not Z" construction and its relatives ("comes from X and not from Y", "not because ..."), in headings as well. State the positive claim; if the rejected alternative matters, give it its own clause with the evidence.
 - No elliptical comparison that leaves the reader to fill in the predicate or the amount ("Gemma says that the problem is unsolvable; Qwen often does"). Say what each one does and how often, from the counts ("before nearly every weakening", "before about half"), and check the quantifier against every condition it covers.
+- Don't deny what no reader would assume ("so no outcome needs a judge"), and don't single out an incidental property that the argument does not use ("and with an optimal planner it is a shortest one").
+- Prefer the natural verb to a coined phrasal one: a formalization "encodes" a constraint or "omits" it; not "writes the requirement in", "leaves it out", "the guarantee covers what the formalization says".
 - Don't use a vague noun where a specific one exists ("a large part that..." : say what the part is, for example "most options").
 
 These rules hold in every section. When the user corrects a phrasing in one place, look for the same problem in the rest of the paper and fix it there too.
@@ -111,7 +126,7 @@ These rules hold in every section. When the user corrects a phrasing in one plac
 - Give the categories of a taxonomy or ontology parallel, self-describing names (for example components of the same object, or Existence vs. Extent).
 - Avoid label collisions: don't use similar labels for different kinds of things (for example hypothesis "H2" and ontology node "A2") in the same passage.
 - Choose a word for what it claims. A formalization, label or answer that is correct by construction is the "ground truth"; "reference" only says that something is compared against and does not imply that it is correct. Keep "reference" for what other work compares with.
-- Names the paper gives to its conditions, messages or settings (for example Demand, Exit) are set apart typographically (small capitals through one macro), the same way in the text, tables, captions and figure labels, and the convention is stated once where the names are introduced. Where the same word is meant in its everyday sense, use another phrase ("a request for a plan"), so that a styled name always means the condition.
+- Names the paper gives to its conditions, messages or settings (for example Demand, Exit) are set apart typographically (small capitals through one macro), the same way in the text, tables, captions and figure labels. Don't add a sentence that explains the typography (Harry, 2026-12-04). Where the same word is meant in its everyday sense, use another phrase ("a request for a plan"), so that a styled name always means the condition.
 
 ## Related Work
 From Harry's guide (December 2025):
