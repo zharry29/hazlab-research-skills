@@ -86,6 +86,8 @@ Paragraph 2 (the gap):
 - Before writing "no work does X" or "no benchmark has Y", check it against the project's literature notes and the paper's own comparison table. If some work does part of it, say what that work does and what it lacks; a claim that the paper's own table contradicts must not appear anywhere.
 - Discussion of earlier studies and what they cannot show belongs here, not in paragraph 3. Say plainly what they did and what that leaves open.
 - Cite a figure's example; don't retell it in the text.
+- State the harm in one plain sentence ("the solution of such an unfaithful formalization is not only wrong but also misleading"), not as a chain of clauses that each add an image (Harry, 2026-12-04).
+- When several bodies of earlier work share the limitation (the benchmarks and the earlier studies both contain only solvable problems), say so in one sentence that groups them. Presenting them one after another with "also" reads as if they differed.
 
 The closing paragraph (Harry's preferred form, 2026-11-21): one paragraph carries all the contributions, with no bulleted contribution list and no separate statement of research questions.
 - Open by turning the gap of the previous paragraph into the object of study ("We make these decisions the object of study").
@@ -98,6 +100,8 @@ The closing paragraph (Harry's preferred form, 2026-11-21): one paragraph carrie
 Paragraph 3 (what we study), when it is kept as its own paragraph:
 - It is strictly about how we study the problem. State what is given to the system, what is varied, and what is measured, in that order.
 - If the input can be one of several kinds, say so in one sentence and say what the right response to each kind is.
+- Every element of the design that the paragraph introduces comes with its purpose. If solvable variants are built next to the unsolvable problems, say what they are for (the second case: a wrong formalization that the model should repair); a reader must not be left asking why they are needed. Each case of the design is named with its input and the behavior expected of the model.
+- "Vary" is for what the experimenter sets (the message). For something the model produces (its own verdict on the problem), say that we measure how the outcome depends on it, and then how (asking for it, stating it in the message, comparing problems).
 - Don't present the experimental variable as the goal (a "good message") unless finding it is the goal.
 - Name every model, including the ones used only as checks.
 
@@ -105,6 +109,8 @@ Paragraph 4 (key findings):
 - Open with a lead-in ("Our key findings are as follows").
 - Keep two or three strong findings. A good paper has a few strong conclusions; the minor ones stay in the body. Give each as a headline, with few numbers.
 - Don't coin names for conditions here ("demand", "exit"); say what each condition does and what its effect is.
+- A finding's headline stands on its own: no back-reference such as "under such a message"; name the condition ("when asked for a solution").
+- Use the paper's defined term for the outcome ("unfaithful") in the take-home sentence, not a paraphrase of its consequences ("users receive it without any sign that it is wrong").
 - Drop a negative result ("we tried X and it did not help") unless a reader would have expected X to help.
 - Organize the findings around the cases the design sets up (for example, what happens to a correct input and what happens to a wrong one), so each case is covered.
 - A notable exception gets one clause (for example, a much stronger model behaves differently); more detail waits for the results.
