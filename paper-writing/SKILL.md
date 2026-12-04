@@ -137,6 +137,8 @@ Detailed comparison with prior work and most citations belong in Related Work, n
 These rules hold in every section. When the user corrects a phrasing in one place, look for the same problem in the rest of the paper and fix it there too.
 
 ## Terminology
+- Keep "model" for language models (Harry, 2026-12-04). The word is overloaded, so don't use it for the formal artifact a formalizer writes or for anything else: say "formal language", "representation", "formalization", "program" and so on ("its formalization rules out every unsafe plan", not "its planning model ..."). Introduce the setup with the lab's established term "formalizer", as the lab's earlier abstracts do ("Language models are used as formalizers: the model writes a problem in a formal language such as PDDL, and a solver solves it").
+- No hyphen in "language model" when it modifies a noun ("language model planning", "language model reviewers"), and prefer a phrasing that avoids the compound.
 - Use one term per concept. If two words mean the same thing (for example "prose" and "reasoning trace"), pick one. When a term is renamed, change it everywhere, including figures, tables, captions and the appendix.
 - Define every term and abbreviation before using it. Don't abbreviate in the introduction; define the abbreviation in the body before its first use. A term the paper coins (for example "inherit") must be introduced explicitly.
 - Check each technical term against how experts in that field use it (for example, imagine readers from the programming-languages community). Name the concept rather than the tool, and mention the tool once.
