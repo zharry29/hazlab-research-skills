@@ -86,6 +86,7 @@ Some outcomes cannot be decided by construction: whether a reasoning trace says 
 - **LLM judges.** Use one when the number of outputs makes labelling by hand or by script infeasible, and say so in the paper. Prefer a strong judge from a different model family than the models judged, keep it blind to the condition, and check it for known biases (answer position, length, its own family's outputs).
 - **Validate against people.** Sample records blind to condition, have a person label them with the same instructions, and report agreement (for example Cohen's κ) and where the judge disagrees. A judge that does not agree well enough is not used for the claim.
 - **People as judges.** Use at least two annotators on a shared sample, report agreement, and record who annotated what. Describe in the paper exactly who labelled what; an agent asks before writing any claim about the authors' own process.
+- **Keep the labels as given.** Report each annotator's labels as they were made, with the agreement between annotators and with the automatic labels. Never have an annotator relabel after the disagreements are known; that is no longer an independent annotation. If the disagreement traces to an ambiguity in the instructions, say which case the instructions did not settle. With skewed labels, give raw agreement next to κ, since κ is low when one label dominates.
 - **Report the judged measure with its uncertainty** and, where possible, alongside a measure that needs no judgment.
 
 ## 1.6 Trusting the code without reading all of it (Harry, 2026-11-24)

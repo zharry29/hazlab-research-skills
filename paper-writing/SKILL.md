@@ -43,33 +43,16 @@ Apply these rules whenever you write or revise a paper. They hold in every proje
 
 ## Abstract
 - Five components, one or two sentences each, in the same order as the introduction (Harry's guide, December 2025): (1) the significance of the problem (background and stakes); (2) the gap; (3) how we fill it; (4) the outcome, from the results; (5) the outlook, from the analysis (what the analysis shows and what it implies). This is also how to pitch the research in conversation. The most common mistake is missing the last two. Example, for faithful chain-of-thought: "LLMs can now solve complex problems like math, with promise in education, science and engineering. However, chain-of-thought methods are neither robust nor faithful, often hallucinating facts without causality, which raises safety concerns. We propose faithful CoT, where the LLM generates executable code rather than a textual thinking process, leading to deterministic solutions. On 6 datasets across domains, it outperforms vanilla CoT while being interpretable and verifiable by nature. Our analysis shows that it greatly reduces hallucination, and the remainder is easy for lay users to identify, which opens use in high-stakes domains."
-- No citations and no self-reference. Leave a visible `\todo{}` where results are not in yet; never invent numbers.
-- Keep it to about a quarter of a page.
-- Report headline findings only: the most surprising and important ones, each in plain words. Leave minor findings, per-model detail and exceptions to the body. Use a number only when its meaning is obvious without explanation (one or two in the whole abstract).
-- Describe conditions by what they do ("a message that asks for a plan"), not by names the paper coins.
-- Leave secondary results out (for example a robustness check in another setting, or what one model did in a small pilot). If one stays, say it in a clause.
-- Every finding carries the paper's stance: say whether the result is good or bad, and why it matters. A reader must not be left asking "is that a problem?" (for example, "one model solves the instance with its own code" does not say whether that is a success or a failure).
-- State the gap as what earlier work did and what it left open ("Previous work has used LLMs to prune or commit before search, but..."), not through a hypothetical ("a person would...").
-- Don't use a term the reader may not know without saying what it means, even a plain-looking one the paper uses in a special sense (for example "argument"); in the abstract, describe the thing instead.
-- Scope every general statement to what is true ("when a problem is large enough, neither finishes the search", not "on realistic problems, neither finishes").
-- The gap sentence must carry the paper's novelty: say what earlier work measured or built, and exactly what it left unknown that this paper answers. "They do not check X" is too weak if the contribution is larger than checking X.
-- Use the paper's own small set of defined terms from the first sentence on. Don't introduce an undefined everyday noun for a technical object ("options", "decisions"), and don't use an imprecise evaluative word ("right", "wrong") where the paper has a defined one ("sound").
-- Say what a negative finding is about ("do not find the reasoning that justifies the prune", not "do not find the reasoning").
-- The take-home sentence must be consistent with every finding above it. If models do the thing when it is handed to them, the message is that they do not discover it themselves, not that they never do it.
-- Say what makes the dataset or benchmark hard in the same sentence that introduces it (both baselines fail on it), not only what it contains.
-- Don't define a word whose ordinary meaning already fits ("sound") or italicize it; don't end on an explanatory tail ("which is the step that...") or on a list of things that made no difference.
-- When two technical nouns sit close together ("reduction", "prune", "commitment"), make their relation explicit once and then use the more specific one wherever it applies.
-- Avoid a word the reader would have to stop on ("bounds"); describe the situation instead ("so much of the argument that the conclusion is one step away").
-- Give the gap as one plain statement ("Earlier studies of such loops only consider solvable problems"). Leave out its reasons and qualifications when they rest on notions the abstract has not introduced yet (why a formalization would change, what an "ordinary error" is, why the message should be varied); they belong in the introduction (Harry, 2026-12-04).
-- Tell the reader what the correct outcome is before reporting that the system departs from it, and mark the departure with a word ("a faithful formalization correctly has no solution; when the message nonetheless asks for one, ..."). Say in the same place why the outcome is bad (the weakened formalization is unfaithful).
-- Name the action under study with a precise verb from the field ("weaken a constraint", "relax a constraint"), not an everyday one ("give up a fact").
-- Leave out the half of a contrast that the reader would predict ("after few of their 'yes' answers": a model that thinks the problem solvable does not weaken it). Report only the surprising half, and merge the lead-in into it ("even after they have said that the problem is unsolvable, the models still weaken").
-- State the direction and the object of an effect in plain words ("makes two of the three models weaken more often"), never by reference ("moves the weakening in that direction"), and use intuitive words for a graded property ("easiest to see", with an example), not a metaphor ("cheapest to see").
-- A finding may only use notions that the abstract has introduced. If a case of the design was left out (for example the solvable problems with a wrong formalization), a finding about it either introduces the case in a clause or is left out; a word such as "repairs" must not appear without it.
-- Do not use a term that the body defines ("declaration") for something a reader will take for another object; say what happens ("the models report that the problem is unsolvable").
-- End with a one-sentence take-home message. Prefer a warning that the data fully supports to a recommendation that depends on caveats, and say who is harmed and how (for example, users receive a wrong result that nothing tells them not to trust).
-- Present a remedy so that it does not read as obvious ("when the model may answer 'no solution', it does"). Name the other remedies that were tested and did not prevent the failure, and say who is at risk without it (a user who assumes the problem can be solved). Write "only" only after checking every remedy in the paper, appendix included: here a second remedy also worked on one set, and an independent review caught the over-claim (Harry, 2026-12-04).
-- If that last sentence would repeat a finding stated above, fold the consequence into the finding's own sentence instead ("..., and the user receives this false solution with nothing to mark it as wrong") and end on the last finding (Harry, 2026-12-04). Any generalization added there ("in one-shot and in iterative settings alike") must be checked against what was run.
+- **Form.** No citations and no self-reference. About a quarter of a page. Use a number only when its meaning is obvious without explanation (one or two in the whole abstract). Leave a visible `\todo{}` where results are not in yet; never invent numbers.
+- **The gap is one plain statement that carries the novelty:** what earlier work did and what it left open ("Earlier studies of such loops only consider solvable problems"), not a hypothetical ("a person would..."), and not "they do not check X" when the contribution is larger. Leave out reasons and qualifications that rest on notions the abstract has not introduced yet; they belong in the introduction.
+- **Use words the reader already has.** Describe a condition or outcome by what it does ("a message that asks for a plan"; "the models report that the problem is unsolvable"), not by a name the paper coins or a term the body defines. Use the paper's defined terms from the first sentence on, not an imprecise evaluative word ("right", "wrong") where a defined one exists. No everyday noun for a technical object ("options"), no word the reader has to stop on, no metaphor for a graded property ("easiest to see", with an example, not "cheapest"). Name the action under study with the field's precise verb ("weaken a constraint", not "give up a fact"). A finding may only use notions the abstract has introduced: if a case of the design was left out, introduce it in a clause or leave the finding out.
+- **Headline findings only:** the most surprising and important ones. Leave minor findings, per-model detail, exceptions and secondary results (a robustness check, a pilot) to the body. Leave out the half of a contrast that the reader would predict, and say what a negative finding is about ("do not find the reasoning that justifies the prune").
+- **Say what should happen before saying that it does not.** State the correct outcome, mark the departure with a word ("nonetheless"), and say in the same place why the departure is bad.
+- **Every finding carries the paper's stance:** whether the result is good or bad and why it matters. A reader must not be left asking "is that a problem?".
+- **State an effect in plain words,** with its direction and its object ("makes two of the three models weaken more often"), never by reference ("moves the weakening in that direction").
+- **Claim exactly what was measured.** Scope a general statement to what is true ("when a problem is large enough", not "on realistic problems"). A number must be for exactly the thing the sentence names: the share of weakened formalizations is not the share of false solutions that users receive. Write "only" or "none" after checking every alternative in the paper, the appendix included.
+- **Present a remedy so that it does not read as obvious** ("when the model may answer 'no solution', it does"). Name the other remedies that were tested and did not prevent the failure, and say who is at risk without it.
+- **End on the take-home message,** consistent with every finding above it. Prefer a warning that the data fully supports to a recommendation that depends on caveats, and say who is harmed and how. If that sentence would repeat a finding, fold the consequence into the finding's own sentence and end on the last finding. No explanatory tail, no list of things that made no difference, and no generalization beyond what was run.
 
 ## Introduction
 The introduction follows and expands the abstract: usually its first two components become one paragraph, the third a paragraph, and the last two a paragraph. **A reader should be able to read only the introduction and be convinced by the conclusions.** An illustrative figure on page 1 or 2 shows what we do and how it addresses the problem, without details.
@@ -81,42 +64,25 @@ Each paragraph has one job. Keep every paragraph sharp and brief, and make sure 
 4. **Key findings.** Keep the claims succinct, and make sure the paper supports each one.
 
 Paragraph 2 (the gap):
-- Go straight to the issue in the paper's core terms (for example faithfulness, unsolvable problems). Don't approach it through an abstraction the reader has to decode first.
-- Raise the stakes: say why the failure is dangerous and to whom, not only that it exists.
-- A claim about the whole field ("benchmarks contain only solvable problems") is either stated confidently with citations or qualified to what was checked. Never leave it vague.
-- Before writing "no work does X" or "no benchmark has Y", check it against the project's literature notes and the paper's own comparison table. If some work does part of it, say what that work does and what it lacks; a claim that the paper's own table contradicts must not appear anywhere.
-- Discussion of earlier studies and what they cannot show belongs here, not in paragraph 3. Say plainly what they did and what that leaves open.
+- Go straight to the issue in the paper's core terms. State the harm in one plain sentence that says to whom it is dangerous ("the solution of such an unfaithful formalization is not only wrong but also misleading"), not as a chain of clauses.
+- A claim about the whole field is either stated with citations or qualified to what was checked. Before writing "no work does X", check the project's literature notes and the paper's own comparison table; if some work does part of it, say what it does and what it lacks.
+- Say plainly what earlier studies did and what that leaves open, here and not in paragraph 3. When several bodies of work share the limitation, group them in one sentence.
 - Cite a figure's example; don't retell it in the text.
-- State the harm in one plain sentence ("the solution of such an unfaithful formalization is not only wrong but also misleading"), not as a chain of clauses that each add an image (Harry, 2026-12-04).
-- When several bodies of earlier work share the limitation (the benchmarks and the earlier studies both contain only solvable problems), say so in one sentence that groups them. Presenting them one after another with "also" reads as if they differed.
 
-The closing paragraph (Harry's preferred form, 2026-11-21): one paragraph carries all the contributions, with no bulleted contribution list and no separate statement of research questions.
-- Open by turning the gap of the previous paragraph into the object of study ("We make these decisions the object of study").
-- Then make a point of the dataset or benchmark: say why it is hard, with exact default numbers (for example, a strong solver solves none of the 270 test instances; the models as formalizers reach the optimum on none of one family).
-- Then report the findings directly, tagging the research questions in passing ("Unprompted (RQ1), ..."), and end on the take-home message. Don't state the questions and then the findings separately.
-- Keep the introduction abstract: don't name a dataset, condition or other object before the section that introduces it. Say "almost none" there and give the per-dataset numbers later.
-- Every sentence in it must be plain on first reading: no talk of abstract objects the reader has not met ("the set of answers the solver can return", "where the dial should sit follows from the problem's structure"). Say the concrete thing ("shrink the solver's search space"; "the sound reduction is known by construction").
-- A new term or question never appears without a sentence that leads into it.
+Paragraph 3 (what we study):
+- It is strictly about how we study the problem: what is given to the system, what is varied, and what is measured, in that order.
+- Name each case of the design with its input and the behavior expected of the system, and give every element of the design its purpose, so that no reader asks why it is needed (why build solvable variants next to the unsolvable problems?).
+- "Vary" is for what the experimenter sets. For something the system produces (a model's own verdict), say that we measure how the outcome depends on it, and how.
+- Don't present the experimental variable as the goal unless finding it is the goal. Name every model, including the ones used only as checks.
 
-Paragraph 3 (what we study), when it is kept as its own paragraph:
-- It is strictly about how we study the problem. State what is given to the system, what is varied, and what is measured, in that order.
-- If the input can be one of several kinds, say so in one sentence and say what the right response to each kind is.
-- Every element of the design that the paragraph introduces comes with its purpose. If solvable variants are built next to the unsolvable problems, say what they are for (the second case: a wrong formalization that the model should repair); a reader must not be left asking why they are needed. Each case of the design is named with its input and the behavior expected of the model.
-- "Vary" is for what the experimenter sets (the message). For something the model produces (its own verdict on the problem), say that we measure how the outcome depends on it, and then how (asking for it, stating it in the message, comparing problems).
-- Don't present the experimental variable as the goal (a "good message") unless finding it is the goal.
-- Name every model, including the ones used only as checks.
-
-Paragraph 4 (key findings):
-- Open with a lead-in ("Our key findings are as follows").
-- Keep two or three strong findings. A good paper has a few strong conclusions; the minor ones stay in the body. Give each as a headline, with few numbers.
-- Don't coin names for conditions here ("demand", "exit"); say what each condition does and what its effect is.
-- A finding's headline stands on its own: no back-reference such as "under such a message"; name the condition ("when asked for a solution").
-- Use the paper's defined term for the outcome ("unfaithful") in the take-home sentence, not a paraphrase of its consequences ("users receive it without any sign that it is wrong").
-- Drop a negative result ("we tried X and it did not help") unless a reader would have expected X to help.
-- Organize the findings around the cases the design sets up (for example, what happens to a correct input and what happens to a wrong one), so each case is covered.
-- A notable exception gets one clause (for example, a much stronger model behaves differently); more detail waits for the results.
-- Make the paper's position clear: what the desired behavior is, and whether the bad behavior is provoked by the setup or happens unprompted. Unprompted behavior is the stronger argument that it is dangerous; state how far the data supports it.
-- Close with the one-sentence take-home message, the same one as in the abstract.
+The closing paragraph (key findings; Harry's preferred form, 2026-11-21): one paragraph carries all the contributions, with no bulleted contribution list and no separate statement of research questions.
+- Open with a lead-in ("Our key findings are as follows") or by turning the gap into the object of study.
+- Report two or three strong findings directly, as headlines with few numbers, tagging the research questions in passing ("(RQ1)"). Each headline stands on its own: it names its condition by what it does and has no back-reference ("under such a message").
+- Organize the findings around the cases the design sets up, so each case is covered. A notable exception gets one clause. Drop a negative result unless a reader would have expected the opposite.
+- Make the paper's position clear: what the desired behavior is, and whether the bad behavior is provoked by the setup or happens unprompted; say how far the data supports it.
+- Keep the paragraph abstract and plain on first reading: don't name a dataset, condition or other object before the section that introduces it, and lead into every new term.
+- If the contribution includes a dataset or benchmark, say what makes it hard, with exact numbers.
+- Close with the one-sentence take-home message, the same one as in the abstract, in the paper's defined terms ("unfaithful"), not a paraphrase of its consequences.
 
 Devil's-advocate test: when the abstract and introduction are drafted, read them as a critical reviewer who has seen nothing else and ask whether the findings sound obvious, or whether the system is simply doing what it was told. If so, the fix is usually framing, not new experiments: lead with the results a reader would not predict, and make the system design (not the model's character) the subject. Afterwards, bring the Results headings and the Conclusion in line with the findings as now stated.
 
@@ -160,7 +126,6 @@ From Harry's guide (December 2025):
 - Every concept introduced (for example core, bulk, decoy, trap) is defined where it is introduced and comes back in the results. If one would not come back, don't introduce it.
 - Don't state what an earlier sentence already implies ("the optimum follows from the construction" after "a planted optimal solution").
 - When a paper has several datasets, say what each one is for: the property that sets it apart and the question only it can answer (for example, a prune that takes no argument, one that takes a single comparison, one that takes several steps). The reader must see that each is needed, not that there are simply more of them.
-- If a dataset hides an insight the system is expected to find, say how that insight can be found, as a general recipe plus the concrete steps per dataset. We built the data, so we can state this.
 - Don't measure or discuss how well people would do, and don't list a missing human baseline as a limitation, unless the paper's claim is about people. Harry's position (2026-11-22): solving the problem is solving the problem.
 - Before the per-dataset paragraphs, one sentence says that several datasets are built and on what principle they differ; fold dataset-specific properties into each dataset's paragraph rather than into a separate closing paragraph.
 - A citation next to our own dataset must say what is borrowed (the task type), so the reader does not think the dataset already existed.
@@ -189,7 +154,6 @@ From Harry's guide (December 2025):
 - Results and discussion go in one section, organized by research question (RQ1, RQ2, ...), unless one table holds all the results and every discussion hinges on it (Harry's guide). An RQ about performance is answered with results that compare the methods; an RQ about a behavior (for example, does the method reduce hallucination?) is answered with an analysis. Give both quantitative evidence (how many) and qualitative evidence (examples). Anything that does not help answer an RQ has no place in the paper.
 - Discuss every part of the paper's framework or ontology in the results, not only the headline parts.
 - Each finding paragraph opens with one sentence that states the finding and closes with one sentence of take-home message: what the finding means and whether the behavior is desirable (for example, by default models are largely unable to help the solver with the blowup of the search space, which is undesirable). Lead with overall performance before the finer findings that explain it.
-- Name the categories of the design (for example core, bulk, decoy) or the dataset's own objects (key, cart), not both in the same discussion.
 - Open the results with what the reader needs and nothing else. Don't use a split or subset name that was not defined earlier ("the test sets", "the decoy-binding set"); either define it in the setup or leave it out.
 - Every noun in the results must have been introduced: a tool ("the checker") is named where it is first described; a quantity is named in full ("the percentage of readable programs", not "the share").
 - Report only findings that are clean, significant and well supported. A finding that holds for one model or one case ("recognition is necessary for Gemma's weakening, but the level matters beyond it") goes to the appendix; a results section with many small findings hides the strong ones (Harry, 2026-12-04).
@@ -200,12 +164,13 @@ From Harry's guide (December 2025):
 - A finding's heading must be understood on its own. Prefer the intuitive wording even when it is slightly less exact ("the obvious prune" over "the prune the task shows"), and state the exact version in the text.
 - Say what a condition does, not that it "works" ("allowing 'no solution' prevents weakening").
 - Use one verb per action. If "prune" is the term, don't also write "drop", "leave out", "rule out", "decline" or "lose" for the same thing.
-- Use a loaded word only in its usual sense. "Heuristic" suggests a principled rule; if the behavior is arbitrary, say "ad hoc rule" and give an example.
 - If a result is undesirable, the heading and the sentence must say why (a model that solves the instance with its own code has bypassed formalization). If that cannot be said briefly, keep it out of the heading.
 - Italicize a term once, where it is defined, and only if the paper keeps using it as a term. Don't italicize ordinary descriptive phrases.
-- If the design names an expected behavior for one kind of decision (the sound prune), name it for the other kinds too (the sound commitment).
 - Frame a negative result as a property of the system studied, not of our attempts. Write "the models are unable to find X in every setting we study", never "nothing we tried makes them find X", which invites the thought that we did not try hard enough. The message is the hidden weakness and the caution it implies for researchers.
 - Close the results with one short summary paragraph that states the paper's single take-home message: what we want the system to do, that it does not, under every intervention tried, and what follows if that stays true. Check it against every finding before writing it, and qualify it where a finding is an exception.
+- State a claim at one strength everywhere. If the introduction says "at least 83%", the results "usually" and the conclusion "almost always", a reviewer will hold the paper to the strongest one; check the abstract, introduction, headings, summary and conclusion against each other.
+- Report a control with what it is compared to, and report every model's direction: if an effect goes the other way for one model, the prose says so and does not leave it to the table.
+- Word a robustness check as what it shows ("the contrast holds with 16 calls"), not as "nothing changes" when the counts move.
 - Surface striking or anomalous numbers and explain them. If the cause is a mistake or an artifact, say so in one sentence.
 - Every number comes from a script over the current results. After results change, sweep the text for stale numbers and claims.
 
@@ -265,12 +230,26 @@ From Harry's guide (December 2025):
 
 ## Before submission
 Finalize the paper with the venue's submission requirements in mind, not as an afterthought.
-- **Appendix sweep:** check that the appendix is current and accurate, that every main-text pointer goes to the right appendix, and what is missing. Bring Limitations up to date as well.
+- **Appendix sweep:** check that the appendix is current and accurate, that every main-text pointer goes to the right appendix, and what is missing. After content has moved between the main text and the appendix: the main text cites each appendix it relies on; nothing is said to be "in the main text", "below" or "in the appendix" that is no longer there; moved paragraphs read in their new place; no count appears twice. Bring Limitations up to date, and keep new results out of it (a result stated only in Limitations is a desk-rejection ground at ARR).
+- **Desk-rejection screen:** go through the venue's own criteria (for ARR, the area chairs' checklist: scope, page size, length, Limitations, readable and hidden text, anonymity of paper and archives, citations, checklist answers). Confirm with the arXiv API that every cited arXiv id resolves to the cited title. Reword sentences that read as an undocumented setup ("no exact record was kept"). Ask the user about concurrent related submissions.
+- **AI-use disclosure:** it must describe the real scope of use (design, code, analysis, drafting), in the paper and in the form; venues reject for misrepresentation. The wording is the user's to confirm.
+- **Changing venue:** read the new venue's rules before reformatting: what counts toward the page limit (Limitations counts at ICML, not at ARR), which sections are required, caption placement, font rules, how software and data are uploaded. Keep the other venue's version of the source.
 - **Critical-reviewer pass:** read the whole paper as a critical reviewer, list the weaknesses ranked by severity, and fix the ones the user picks. Ask before writing any claim about the authors' own process (for example, when a hypothesis was stated).
 - **ARR Responsible NLP checklist:** answer every item with a pointer to a section. Add what the paper lacks, usually an Ethical Considerations section (risks, data, annotators, AI-assistant use) and appendix paragraphs on artifacts and licenses and on software and compute. Save the answers in the paper repo for filling in the submission form.
 - **Anonymized code archive:** build it with a script that replaces identifying paths and names and fails if any identifying string remains (username, home path, repository URL, lab name). Build it right before submission, and check that the paper source compiles on its own from its zip.
 - **Stale artifacts:** after any later change to the paper, the PDF copy, source zip, HTML or text versions and the code archive in the submission folder are out of date; say which were refreshed and which were not.
 - **Code link:** the preprint points to the public code repository. Confirm it is actually public and contains no secrets (API keys, `.env`) before release; keep it anonymous for review.
+
+## Rules that came from one paper
+Apply these when the same situation arises; they are examples of the principles above, not rules for every paper.
+- If a dataset hides an insight the system is expected to find, say how that insight can be found, as a general recipe plus the concrete steps per dataset. We built the data, so we can state this.
+- Name the categories of the design (for example core, bulk, decoy) or the dataset's own objects (key, cart), not both in the same discussion.
+- Use a loaded word only in its usual sense. "Heuristic" suggests a principled rule; if the behavior is arbitrary, say "ad hoc rule" and give an example.
+- If the design names an expected behavior for one kind of decision (the sound prune), name it for the other kinds too (the sound commitment).
+- When two technical nouns sit close together ("reduction", "prune", "commitment"), make their relation explicit once and then use the more specific one wherever it applies.
+- Don't define or italicize a word whose ordinary meaning already fits ("sound").
+- Say what makes a benchmark hard in the same sentence that introduces it (both baselines fail on it), not only what it contains.
+- In an introduction, no talk of abstract objects the reader has not met ("the set of answers the solver can return"); say the concrete thing ("shrink the solver's search space").
 
 ## Preprints and sharing
 - On request, provide a PDF that rebuilds on demand for inspection, or an Overleaf zip of the source. Before overwriting an Overleaf project, check its History for edits made there.
