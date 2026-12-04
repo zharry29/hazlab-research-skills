@@ -190,6 +190,11 @@ From Harry's guide (December 2025):
 - Name the categories of the design (for example core, bulk, decoy) or the dataset's own objects (key, cart), not both in the same discussion.
 - Open the results with what the reader needs and nothing else. Don't use a split or subset name that was not defined earlier ("the test sets", "the decoy-binding set"); either define it in the setup or leave it out.
 - Every noun in the results must have been introduced: a tool ("the checker") is named where it is first described; a quantity is named in full ("the percentage of readable programs", not "the share").
+- Report only findings that are clean, significant and well supported. A finding that holds for one model or one case ("recognition is necessary for Gemma's weakening, but the level matters beyond it") goes to the appendix; a results section with many small findings hides the strong ones (Harry, 2026-12-04).
+- No "Further results" subsection in the main text. If the reader cannot tell why a result is needed, it belongs in the appendix completely.
+- Write a heading with complete expressions: "a model still weakens after recognizing the problem as unsolvable", not "a model weakens after its own 'no'" (no to what?), and not an abstract noun for something the reader has not been shown ("the order of the messages holds", "a stated verdict moves the outcome").
+- The sentences under a heading must be the evidence for that heading. If the paragraph mainly introduces another dataset or setting, say in the heading what that dataset shows.
+- Use space gained from cutting findings for qualitative evidence: a figure of a real run for a main finding, and quotes that show the behavior.
 - A finding's heading must be understood on its own. Prefer the intuitive wording even when it is slightly less exact ("the obvious prune" over "the prune the task shows"), and state the exact version in the text.
 - Say what a condition does, not that it "works" ("allowing 'no solution' prevents weakening").
 - Use one verb per action. If "prune" is the term, don't also write "drop", "leave out", "rule out", "decline" or "lose" for the same thing.
