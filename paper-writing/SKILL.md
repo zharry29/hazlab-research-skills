@@ -68,6 +68,7 @@ Apply these rules whenever you write or revise a paper. They hold in every proje
 - A finding may only use notions that the abstract has introduced. If a case of the design was left out (for example the solvable problems with a wrong formalization), a finding about it either introduces the case in a clause or is left out; a word such as "repairs" must not appear without it.
 - Do not use a term that the body defines ("declaration") for something a reader will take for another object; say what happens ("the models report that the problem is unsolvable").
 - End with a one-sentence take-home message. Prefer a warning that the data fully supports to a recommendation that depends on caveats, and say who is harmed and how (for example, users receive a wrong result that nothing tells them not to trust).
+- Present a remedy so that it does not read as obvious ("when the model may answer 'no solution', it does"). Say that it is the only one of the remedies tested that consistently prevents the failure, name the ones that do not, and say who is at risk without it (a user who assumes the problem can be solved) (Harry, 2026-12-04).
 - If that last sentence would repeat a finding stated above, fold the consequence into the finding's own sentence instead ("..., and the user receives this false solution with nothing to mark it as wrong") and end on the last finding (Harry, 2026-12-04). Any generalization added there ("in one-shot and in iterative settings alike") must be checked against what was run.
 
 ## Introduction
@@ -169,6 +170,8 @@ From Harry's guide (December 2025):
 - State design choices up front, with their motivation (for example, what makes a formal language suitable for a task). Don't present a design choice as a confound or an apology, and don't introduce distinctions the study doesn't use (for example a "first" and "second" language).
 - Use the field's word for each object and keep it apart from the others: a "solution" is what satisfies the problem (an optimal solution, part of the solution); an "answer" is what a model or solver returns in a run.
 - Write a dataset's name the same way every time it is the referent, in the font and casing it was introduced with.
+- Name datasets for their role (a wide comparison set, a held-out set), never by number ("Planning-1", "Planning-2"), and say in one sentence why there is more than one. If a set has no role of its own in the main text, leave it to the appendix.
+- Introduce an outcome label in a plain clause ("the model either declares the problem unsolvable or uses up its calls"), not as a parenthesis after a noun ("end with a declaration (declares)").
 - If something is declared out of scope, stop there. Don't add in the next sentence that one such thing is recorded anyway; put that where it is used.
 - Describe a procedure in general terms when it applies to every dataset and tool ("compiles or runs the program on the instance data"), not through one dataset or one solver.
 - Don't deny what no reader would assume ("a script, not a judge").
@@ -188,6 +191,7 @@ From Harry's guide (December 2025):
 - Open the results with what the reader needs and nothing else. Don't use a split or subset name that was not defined earlier ("the test sets", "the decoy-binding set"); either define it in the setup or leave it out.
 - Every noun in the results must have been introduced: a tool ("the checker") is named where it is first described; a quantity is named in full ("the percentage of readable programs", not "the share").
 - A finding's heading must be understood on its own. Prefer the intuitive wording even when it is slightly less exact ("the obvious prune" over "the prune the task shows"), and state the exact version in the text.
+- Say what a condition does, not that it "works" ("allowing 'no solution' prevents weakening").
 - Use one verb per action. If "prune" is the term, don't also write "drop", "leave out", "rule out", "decline" or "lose" for the same thing.
 - Use a loaded word only in its usual sense. "Heuristic" suggests a principled rule; if the behavior is arbitrary, say "ad hoc rule" and give an example.
 - If a result is undesirable, the heading and the sentence must say why (a model that solves the instance with its own code has bypassed formalization). If that cannot be said briefly, keep it out of the heading.
@@ -202,6 +206,7 @@ From Harry's guide (December 2025):
 - Draw figures from real instances or results, never made-up ones.
 - A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table. A useful guide, though not absolute (Ziyang Li, via Harry): about one figure per page.
 - Put Figure 1 on the first page. It should exemplify the core design with a real instance, and show exactly what is given to the system, what happens at each step, and what comes out. Explain anything a reader would wonder about (for example, why a message is sent twice).
+- When the task, its variants and the setups take paragraphs of dense description, draw them in one compact figure from real instances and cut the text it replaces. Make it complementary to Figure 1 (Figure 1 shows a run; this one shows the inputs) and in the same style.
 - Prefer a drawn diagram (boxes, arrows, color for the states that matter) to a box of text. Use the same color for the same meaning across figures.
 - In a caption or figure, leave out model names, instance IDs and other labels that mean nothing to the reader; say that the example is from real data. Make sure the caption states the situation exactly (for example, the formalization starts faithful and is no longer faithful at the end).
 - A results figure shows each case of the design in its own panel, with values printed on the marks, so the main contrast is visible without reading the text.
