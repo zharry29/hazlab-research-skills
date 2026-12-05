@@ -196,6 +196,10 @@ From Harry's guide (December 2025):
 - Surface striking or anomalous numbers and explain them. If the cause is a mistake or an artifact, say so in one sentence.
 - Every number comes from a script over the current results. After results change, sweep the text for stale numbers and claims.
 
+- Open the results with at most two sentences that point to the main figure; no account of how results are reported, which runs they come from or how many predictions held. The main paper communicates findings and take-home messages; how the experiments were run belongs in the appendix.
+- Don't split one finding by model ("two models do X" and then "the other models do Y"). State one message (the models differ widely and fall into these categories of behavior) and say which model is in which category.
+- Name models consistently: where open models are called by name, call the closed model by name too, not "the frontier model".
+- Keep about two or three findings per research question. Move the less important ones to the appendix (one sentence may stay), and use the space for a figure of real examples (what the models wrote or said) that shows the behaviors behind the numbers.
 ## Figures
 - Draw figures from real instances or results, never made-up ones.
 - A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table. A useful guide, though not absolute (Ziyang Li, via Harry): about one figure per page.
