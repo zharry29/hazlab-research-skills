@@ -164,6 +164,13 @@ From Harry's guide (December 2025):
 - Justify each method in one clause (for example, an LLM judge because labeling this many traces by hand or by script is infeasible).
 - A heading names what its paragraph is about.
 - Keep only what a reader needs to follow the findings; put detailed designs in the appendix. When moving a detail there, leave one sentence in the main text that says how it is done.
+- Describe everything the model is given in one place, before the roles and the metrics: every part of the input (for example the task description and the request) and every variation of each. A reader must not meet a part of the input for the first time in a later paragraph.
+- Call the model's input by a precise word ("instructions", "description"), not "text".
+- Give the reason for every variant where it is introduced, and show how it differs from its neighbour with its actual wording (for example a note that restates a fact: say what it tests and quote it).
+- When a defined term has a different form in each role or system (for example a precaution that a direct planner takes and a formalizer encodes as a precondition), say what it is for each.
+- Leave controls and secondary variants that only one result uses out of the design section; introduce each in a clause where that result is reported.
+- Don't give the sizes of development sets or other bookkeeping counts in the main text; they belong in the appendix.
+- Call the measured quantities "Metrics", and discuss roles and models together when both are short.
 
 ## Results
 - Results and discussion go in one section, organized by research question (RQ1, RQ2, ...), unless one table holds all the results and every discussion hinges on it (Harry's guide). An RQ about performance is answered with results that compare the methods; an RQ about a behavior (for example, does the method reduce hallucination?) is answered with an analysis. Give both quantitative evidence (how many) and qualitative evidence (examples). Anything that does not help answer an RQ has no place in the paper.
