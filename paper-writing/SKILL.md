@@ -256,6 +256,7 @@ From Harry's guide (December 2025):
 
 ## Before submission
 Finalize the paper with the venue's submission requirements in mind, not as an afterthought.
+The procedure and the rules of each venue (format, checklist, desk-rejection criteria, archives, the form) are in the `submission-prep` skill; the points below are what concerns the paper's text.
 - **Appendix sweep:** check that the appendix is current and accurate, that every main-text pointer goes to the right appendix, and what is missing. After content has moved between the main text and the appendix: the main text cites each appendix it relies on; nothing is said to be "in the main text", "below" or "in the appendix" that is no longer there; moved paragraphs read in their new place; no count appears twice. Bring Limitations up to date, and keep new results out of it (a result stated only in Limitations is a desk-rejection ground at ARR).
 - **Desk-rejection screen:** go through the venue's own criteria (for ARR, the area chairs' checklist: scope, page size, length, Limitations, readable and hidden text, anonymity of paper and archives, citations, checklist answers). Confirm with the arXiv API that every cited arXiv id resolves to the cited title. Reword sentences that read as an undocumented setup ("no exact record was kept"). Ask the user about concurrent related submissions.
 - **AI-use disclosure:** it must describe the real scope of use (design, code, analysis, drafting), in the paper and in the form; venues reject for misrepresentation. The wording is the user's to confirm.
