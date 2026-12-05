@@ -22,7 +22,7 @@ description: How to write a research paper that gets its findings across, for Ha
 
 **5. Related work is organized by area.** Choose a few areas to survey. In each, give what a reader needs to understand the contribution, and how the closest work differs from yours. A long paper has at least 30 citations there; take every BibTeX entry from the ACL Anthology or the venue, never from memory.
 
-**6. Figures carry the message.** Readers look at figures first. Draw them from real instances and results, aim for about one per page, make the text legible at print size, and discuss every figure in the text.
+**6. Figures carry the message.** Readers look at figures first. Draw them from real instances and results, aim for about one per page, make the text legible at print size, and discuss every figure in the text. Prefer rich visualization to a larger number of findings: a paper with fewer findings, each shown, is stronger than one with many findings in prose. Pair the quantitative results with qualitative analysis, real examples of what the systems wrote or said that show the behavior behind a number.
 
 **7. Write for two skeptical reviewers.** Before anyone else reads it, read the whole paper, not only the abstract and introduction, as each of two reviewers:
 - **The doubter**, like a lawyer, questions every claim. Convince them with strong evidence and tight logic: the right controls, enough conditions, numbers for every claim, no step left implicit.
@@ -195,12 +195,15 @@ From Harry's guide (December 2025):
 - Word a robustness check as what it shows ("the contrast holds with 16 calls"), not as "nothing changes" when the counts move.
 - Surface striking or anomalous numbers and explain them. If the cause is a mistake or an artifact, say so in one sentence.
 - Every number comes from a script over the current results. After results change, sweep the text for stale numbers and claims.
-
 - Open the results with at most two sentences that point to the main figure; no account of how results are reported, which runs they come from or how many predictions held. The main paper communicates findings and take-home messages; how the experiments were run belongs in the appendix.
 - Don't split one finding by model ("two models do X" and then "the other models do Y"). State one message (the models differ widely and fall into these categories of behavior) and say which model is in which category.
 - Name models consistently: where open models are called by name, call the closed model by name too, not "the frontier model".
 - Keep about two or three findings per research question. Move the less important ones to the appendix (one sentence may stay), and use the space for a figure of real examples (what the models wrote or said) that shows the behaviors behind the numbers.
+
 ## Figures
+- Visualization has priority over the number of findings (Harry, 2026-12-05). When a section has many findings, move the less important ones to the appendix and give the space to figures. Besides the quantitative plots, include qualitative figures: real instances with what each system wrote or said, chosen to show each category of behavior, generated from the stored outputs with the quotes verbatim.
+- Figure 1 is a diagram, not a block of text: draw the scene or pipeline with shapes, arrows and color, and keep the text in it to labels and short real excerpts.
+- When a figure shows only some of the models, add the others for the conditions they were run on, marked as partial, or say in the caption why they are absent.
 - Draw figures from real instances or results, never made-up ones.
 - A paper that is dense in text and tables is harder to read. Readers take the message from figures first, so check whether a styled figure would get it across better: typically a diagram of the setup on the first page and one figure that shows the main results at a glance. Add one only where it clearly improves readability, and keep the full numbers in a table. A useful guide, though not absolute (Ziyang Li, via Harry): about one figure per page.
 - Put Figure 1 on the first page. It should exemplify the core design with a real instance, and show exactly what is given to the system, what happens at each step, and what comes out. Explain anything a reader would wonder about (for example, why a message is sent twice).
@@ -235,6 +238,7 @@ From Harry's guide (December 2025):
 - Save space with run-in headings (`\paragraph{}`), and don't bold inline items such as model names.
 
 ## Page limit
+- Before sending a PDF, remove short last lines: no paragraph, caption or run-in heading in the main text may end in a line of only a few words. Reword until it ends on a fuller line, in figures' wrapped text as well, then recheck the page boundary.
 - Once the paper is at the limit, check after every build where the main text ends (a script over the PDF, not by eye), and that Figure 1 is still on the first page.
 - An edit that adds lines needs a matching trim. Look first for paragraphs that end on a very short line; tightening one phrase there recovers a whole line without losing content. A whole sentence or table that has to move goes to the appendix with one sentence left behind.
 - Use the whole limit. The main text ends on the last line of the last allowed page, and Limitations starts at the top of the next one (for an 8-page paper, on page 9). If the main text is short, add substance, not padding: move back analyses that sit in the appendix and concern a setting or figure of the main text, give the numbers for cases that were only summarized, then tighten sentences to land on the boundary. Leave only the remaining detail in the appendix, so that no numbers are repeated.
