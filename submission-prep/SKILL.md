@@ -9,7 +9,7 @@ A paper is ready to submit when it follows the venue's current rules, gives an a
 
 | Venue | Guide | Rules last read |
 |---|---|---|
-| ACL Rolling Review (ACL, EMNLP, NAACL, EACL, AACL, COLING) | `references/arr.md` | 2026-12-04 |
+| ACL Rolling Review (ACL, EMNLP, NAACL, EACL, AACL, COLING) | `references/arr.md` | 2026-12-05 |
 | ICML | `references/icml.md` | 2026-12-04 |
 
 Rules change every cycle. **Read the venue's live pages before relying on a guide**, save a copy in the project (`external/<venue>/`), and update the guide and its date when something differs. Add a new file to `references/` for a venue that has none, in the same layout.
@@ -37,6 +37,8 @@ Prepare everything; submit nothing. The upload, the author list, the reviewer or
 
 ## Lessons that apply to every venue
 
+- `screen_pdf.py` needs `pymupdf` (install it in the project's environment) and finds a section only by its exact heading: keep "Limitations" unnumbered (`\section*`), as in the ACL template.
+- When the archive's code reads paths from environment variables, say so in its README and set them when rerunning the number scripts inside the unpacked copy; a check that fails for a missing planner path proves nothing.
 - A venue switch is not only a template switch. What counts toward the page limit differs (Limitations counts at ICML and not at ARR), and so do the required statements.
 - "Limitations" may not introduce results. Anything measured goes in the main text or the appendix.
 - The AI-use disclosure must match what was actually done. Venues reject for misrepresentation, not for use.

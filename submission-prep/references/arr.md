@@ -1,6 +1,6 @@
 # ACL Rolling Review (ARR)
 
-Rules as read on **2026-12-04** from the ARR call for papers, the dates page, the Responsible NLP checklist page and the checklist that area chairs fill for desk rejection (October 2026 cycle). ARR serves ACL, EMNLP, NAACL, EACL, AACL and COLING: a paper is reviewed in an ARR cycle and later committed to a venue.
+Rules as read on **2026-12-04** (reread 2026-12-05, differences marked) from the ARR call for papers, the dates page, the Responsible NLP checklist page and the checklist that area chairs fill for desk rejection (October 2026 cycle). ARR serves ACL, EMNLP, NAACL, EACL, AACL and COLING: a paper is reviewed in an ARR cycle and later committed to a venue.
 
 Read the live pages before relying on this file, and correct it when they differ:
 - Call for papers: https://aclrollingreview.org/cfp
@@ -48,6 +48,7 @@ In practice: the main text should end on the last line of the last allowed page 
 - Caps: at most 20 submissions per author and 5 as first or joint first author.
 - **Every author and contributor needs an accurate OpenReview profile:** affiliation history, career status, emails, ORCID and, where they exist, DBLP and ACL Anthology links. Incomplete profiles lead to desk rejection.
 - The author list cannot change after the deadline.
+- As read on 2026-12-05: the submitting author needs a complete profile by the deadline; the other authors have one week after it.
 
 All of this is the user's to do. Remind them early: profiles and the registration form are easy to miss.
 
@@ -61,7 +62,7 @@ All of this is the user's to do. Remind them early: profiles and the registratio
 
 ## 6. Responsible NLP checklist
 
-Completed in the submission form. For each item: Yes with the section(s) where the information is, or No or N/A with a justification. A checklist that is incomplete, incorrect or misleading can lead to desk rejection, and checklists of accepted papers are published. Keep the answers in the repo (for example `paper/ARR_CHECKLIST.md`).
+Completed in the submission form (the dates page, as read on 2026-12-05, says it is now a separate form due at the latest 48 hours after the deadline; check the form). For each item: Yes with the section(s) where the information is, or No or N/A with a justification. A checklist that is incomplete, incorrect or misleading can lead to desk rejection, and checklists of accepted papers are published. Keep the answers in the repo (for example `paper/ARR_CHECKLIST.md`).
 
 | Item | Question | Where it usually lives |
 |---|---|---|
@@ -126,7 +127,7 @@ Ethics review is separate: a paper is flagged only for serious ethical issues.
 
 Prepare these in one file (for example `submission/ARR_SUBMISSION.md`) so the user can paste them:
 - Title, abstract, paper type (long or short), languages studied.
-- **Research area** (one track). Tracks as of this reading: Clinical and Biomedical Applications; Computational Social Science and Cultural Analytics; Dialogue and Interactive Systems; Discourse and Pragmatics; Efficient Methods for NLP; Ethics, Bias, and Fairness; Generation; Human-Centered NLP and Human-AI Interaction; Information Extraction; Information Retrieval and Text Mining; Interpretability and Analysis of Models for NLP; Language Diversity and NLP for Low-resourced Languages; Language Modeling; LLM Agents for NLP; Linguistic Theories, Cognitive Modeling, and Psycholinguistics; Machine Learning for NLP; Machine Translation; Multilingualism and Cross-Lingual NLP; Multimodality and Language Grounding to Vision, Robotics and Beyond; NLP and Code Models; NLP and Symbolic Reasoning; NLP Applications; Phonology, Morphology, and Word Segmentation; Question Answering; Resources and Evaluation; Semantics: Lexical and Sentence-Level; Sentiment Analysis, Stylistic Analysis, and Argument Mining; Speech Recognition, Text-to-Speech and Spoken Language Understanding; Summarization; Syntax: Tagging, Chunking and Parsing; theme tracks of the venues. "Interpretability and Analysis" is for behavioral and mechanistic interpretation work; a study of formalizers and solvers fits "NLP and Symbolic Reasoning" (Harry, 2026-12-04).
+- **Research area** (one track). Tracks as of this reading: Clinical and Biomedical Applications; Computational Social Science and Cultural Analytics; Dialogue and Interactive Systems; Discourse and Pragmatics; Efficient Methods for NLP; Ethics, Bias, and Fairness; Generation; Human-Centered NLP and Human-AI Interaction; Information Extraction; Information Retrieval and Text Mining; Interpretability and Analysis of Models for NLP; Language Diversity and NLP for Low-resourced Languages; Language Modeling; Linguistic Theories, Cognitive Modeling, and Psycholinguistics; Machine Learning for NLP; Machine Translation; Multilingualism and Cross-Lingual NLP; Multimodality and Language Grounding to Vision, Robotics and Beyond; NLP and Code Models; NLP and Symbolic Reasoning; NLP Applications; Phonology, Morphology, and Word Segmentation; Question Answering; Resources and Evaluation; Semantics: Lexical and Sentence-Level; Sentiment Analysis, Stylistic Analysis, and Argument Mining; Speech Recognition, Text-to-Speech and Spoken Language Understanding; Summarization; Syntax: Tagging, Chunking and Parsing; theme tracks of the venues. "Interpretability and Analysis" is for behavioral and mechanistic interpretation work; a study of formalizers and solvers fits "NLP and Symbolic Reasoning" (Harry, 2026-12-04).
 - **Contribution types** (one or more): approaches to low-resource settings; approaches to low-compute settings (efficiency); data resources; data analysis; model analysis and interpretability; NLP engineering experiment; publicly available software and/or pre-trained models; position papers; reproduction study; surveys; theory.
 - Authors (fixed at the deadline), the service contributor, preprint status, previous submission link if any, concurrent submissions if any.
 - The checklist answers, the software archive and the data archive.
