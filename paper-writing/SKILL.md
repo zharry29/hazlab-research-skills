@@ -33,7 +33,7 @@ If a result sounds obvious, ask what the reader would have predicted. State the 
 
 1. Read the author's latest text and any approved example. Identify what the reader knows after each paragraph. Preserve deliberate choices of order, emphasis and terminology. When asked for a critique, distinguish grammar from a change in the scientific claim. Explain what the author's version gets across before proposing edits.
 2. Before drafting the abstract or introduction, write down the strongest one or two answers per RQ in plain language. For each, record what varied, what stayed fixed, the measured behavior, the denominator and the strongest exception. Check the underlying results across settings and models. Keep these working notes out of the paper.
-3. **Hide the names.** Read each headline without dataset, method or condition labels. Can a new reader say what changed, what happened and why it matters? Describe the relevant property. If several properties differ, report the observed scope in the supporting prose and avoid attributing the effect to one of them.
+3. **Read the headlines as a list.** Extract them verbatim, without supporting prose. Can a new reader tell what changed and what happened on first reading? Hide dataset names, condition labels and the objects specific to the example. If the claim disappears, name the scientific distinction. If several properties differ, report the observed scope in the supporting prose and avoid attributing the effect to one of them.
 4. **Hide the appendix.** Can the reader assess each main claim from the main paper alone? Keep the essential setup, comparison, evidence and qualifications there. Point to the appendix for a specific additional analysis or detail.
 
 ## Read the relevant guidance
